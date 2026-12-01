@@ -43,6 +43,21 @@ public interface InferenceService {
     void streamMessage(String sessionId, String content,
             Consumer<InferenceEngineAdapter.InferenceChatChunk> chunkConsumer);
 
+    /**
+     * Sends a structured user turn (prompt + quotes + comments + attachments) and
+     * streams the assistant answer. The default implementation renders the canonical
+     * context and delegates to {@link #streamMessage}; implementations persist the
+     * structure where their store supports it.
+     */
+    default void streamStructuredMessage(String sessionId, InferenceStructuredInput input,
+            Consumer<InferenceEngineAdapter.InferenceChatChunk> chunkConsumer) {
+        if (input == null || input.isEmpty()) {
+            throw new InferenceException(InferenceException.Code.VALIDATION_FAILED,
+                    "The submission is empty: enter a prompt or add context");
+        }
+        streamMessage(sessionId, StructuredInputRenderer.render(input), chunkConsumer);
+    }
+
     /** Cooperative cancel of the running send; idempotent. */
     void cancel(String sessionId);
 

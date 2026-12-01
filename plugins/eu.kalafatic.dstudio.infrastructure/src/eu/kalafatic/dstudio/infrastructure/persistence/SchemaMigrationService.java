@@ -8,7 +8,7 @@ import java.time.Instant;
 
 public class SchemaMigrationService {
 
-    public static final int LATEST_VERSION = 5;
+    public static final int LATEST_VERSION = 6;
 
     public void migrate(Connection connection) {
         try (Statement statement = connection.createStatement()) {
@@ -33,6 +33,28 @@ public class SchemaMigrationService {
         }
         if (current < 5) {
             applyV5(connection);
+        }
+        if (current < 6) {
+            applyV6(connection);
+        }
+    }
+
+    /**
+     * V6 (contextual inference input): structured user turns persist their originating
+     * associations (quotes, comments, attachment metadata) next to the canonical content.
+     */
+    private void applyV6(Connection connection) {
+        try {
+            addColumnIfAbsent(connection, "inference_messages", "metadata_json",
+                    "TEXT NOT NULL DEFAULT '{}'");
+            try (PreparedStatement ps = connection.prepareStatement(
+                    "INSERT INTO schema_version (version, applied_at) VALUES (6, ?)")) {
+                ps.setString(1, Instant.now().toString());
+                ps.executeUpdate();
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to apply schema migration V6: "
+                    + e.getMessage(), e);
         }
     }
 

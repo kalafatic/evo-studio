@@ -100,7 +100,18 @@ public class DefaultInferenceService implements InferenceService {
     @Override
     public void streamMessage(String sessionId, String content,
             Consumer<InferenceEngineAdapter.InferenceChatChunk> chunkConsumer) {
-        run(sessionId, content, chunkConsumer);
+        run(sessionId, content, "", chunkConsumer);
+    }
+
+    @Override
+    public void streamStructuredMessage(String sessionId, InferenceStructuredInput input,
+            Consumer<InferenceEngineAdapter.InferenceChatChunk> chunkConsumer) {
+        if (input == null || input.isEmpty()) {
+            throw new InferenceException(InferenceException.Code.VALIDATION_FAILED,
+                    "The submission is empty: enter a prompt or add context");
+        }
+        run(sessionId, StructuredInputRenderer.render(input),
+                StructuredInputRenderer.metadataJson(input), chunkConsumer);
     }
 
     @Override
@@ -120,6 +131,11 @@ public class DefaultInferenceService implements InferenceService {
 
     private SendResult run(String sessionId, String content,
             Consumer<InferenceEngineAdapter.InferenceChatChunk> chunkConsumer) {
+        return run(sessionId, content, "", chunkConsumer);
+    }
+
+    private SendResult run(String sessionId, String content, String metadataJson,
+            Consumer<InferenceEngineAdapter.InferenceChatChunk> chunkConsumer) {
         if (content == null || content.isBlank()) {
             throw new InferenceException(InferenceException.Code.VALIDATION_FAILED,
                     "Message content is required");
@@ -136,7 +152,8 @@ public class DefaultInferenceService implements InferenceService {
         AtomicBoolean cancelled = cancelFlags.computeIfAbsent(sessionId,
                 k -> new AtomicBoolean(false));
 
-        store.addMessage(InferenceSessionMessage.of(sessionId, "user", content));
+        store.addMessage(InferenceSessionMessage.of(sessionId, "user", content,
+                metadataJson));
         List<InferenceSessionMessage> history = store.listMessages(sessionId);
         List<InferenceEngineAdapter.InferenceChatMessage> messages = new ArrayList<>();
         if (!session.systemPrompt().isBlank()) {

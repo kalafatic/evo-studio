@@ -38,6 +38,7 @@ class DCodeHarnessAdapterTest {
     private int stubPort;
     private final AtomicReference<String> stubState = new AtomicReference<>("COMPLETED");
     private final AtomicBoolean cancelReceived = new AtomicBoolean(false);
+    private final AtomicReference<String> startBody = new AtomicReference<>("");
 
     private static class RecordingSink implements HarnessExecutionSink {
         final List<String> lines = new ArrayList<>();
@@ -69,6 +70,7 @@ class DCodeHarnessAdapterTest {
     void setUp() throws Exception {
         stubState.set("COMPLETED");
         cancelReceived.set(false);
+        startBody.set("");
         stubServer = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         stubServer.createContext("/health", exchange -> respond(exchange, 200,
                 "{\"application\":\"DCODE\",\"status\":\"UP\"}"));
@@ -91,6 +93,8 @@ class DCodeHarnessAdapterTest {
                 return;
             }
             if (path.equals("/api/v1/sessions/sess-stub-1/start")) {
+                startBody.set(new String(exchange.getRequestBody().readAllBytes(),
+                        StandardCharsets.UTF_8));
                 respond(exchange, 200, "{\"status\":\"accepted\"}");
                 return;
             }
@@ -183,6 +187,24 @@ class DCodeHarnessAdapterTest {
         assertTrue(result.summary().contains("stub summary"));
         assertTrue(sink.types.contains(ExecutionEventType.EXECUTION_STARTED));
         assertTrue(sink.types.contains(ExecutionEventType.EXECUTION_COMPLETED));
+    }
+
+    @Test
+    void forwardsStructuredInputToDCodeHarness() {
+        String structured = "{\"text\":\"Implement greet()\","
+                + "\"quotes\":[{\"id\":\"q1\",\"text\":\"empty\",\"sourceType\":"
+                + "\"assistant\",\"sourceMessageId\":\"m1\"}],"
+                + "\"comments\":[{\"id\":\"c1\",\"text\":\"verify\",\"quoteId\":\"q1\"}]}";
+        HarnessExecutionResult result = adapter().execute(new HarnessExecutionRequest(
+                "task-1", tempDir, "instruction", "rendered prompt", null, null, false,
+                Duration.ofMinutes(1), () -> false, "", "", "", List.of(),
+                Map.of("dcode.structured", structured)), new RecordingSink());
+        assertTrue(result.success(), result.errorMessage());
+        String body = startBody.get();
+        assertTrue(body.contains("\"text\""), body);
+        assertTrue(body.contains("\"quotes\""), body);
+        assertTrue(body.contains("\"comments\""), body);
+        assertFalse(body.contains("\"task\""), body);
     }
 
     @Test

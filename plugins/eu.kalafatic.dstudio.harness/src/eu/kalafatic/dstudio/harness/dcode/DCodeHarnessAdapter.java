@@ -41,6 +41,13 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
     public static final String CONFIG_TIMEOUT_SECONDS = "timeoutSeconds";
 
     /**
+     * Reserved execution-parameter key carrying a structured turn (JSON matching the
+     * EVO-Code contract: {@code text}/{@code quotes}/{@code comments}). When present the
+     * adapter forwards the structure instead of a flattened {@code task}.
+     */
+    public static final String PARAM_STRUCTURED_INPUT = "dcode.structured";
+
+    /**
      * Family port convention: EVO-Code owns the 48xxx block (48080 default); it
      * must never point at EVO-Studio's own TEIP port (58xxx block, 58080 primary).
      */
@@ -174,7 +181,9 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
                     workspaceId, config.getOrDefault(CONFIG_PROVIDER_ID, ""), model);
             String effectivePrompt = request.prompt() != null && !request.prompt().isBlank()
                     ? request.prompt() : request.instruction();
-            startSession(sessionId, effectivePrompt);
+            String structured = request.executionParameters()
+                    .getOrDefault(PARAM_STRUCTURED_INPUT, "");
+            startSession(sessionId, effectivePrompt, structured);
             sink.emit(ExecutionEventType.EXECUTION_LOG,
                     "EVO-Code session " + sessionId + " submitted");
 
@@ -274,9 +283,27 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
         return node.path("id").asText("");
     }
 
-    private void startSession(String sessionId, String task) throws Exception {
-        requireJson(send("POST", "/api/v1/sessions/" + sessionId + "/start",
-                mapper.writeValueAsString(Map.of("task", task))), 200,
+    private void startSession(String sessionId, String task, String structuredJson)
+            throws Exception {
+        String body;
+        if (structuredJson == null || structuredJson.isBlank()) {
+            body = mapper.writeValueAsString(Map.of("task", task));
+        } else {
+            JsonNode structured = mapper.readTree(structuredJson);
+            com.fasterxml.jackson.databind.node.ObjectNode node = mapper.createObjectNode();
+            node.put("text", structured.has("text")
+                    ? structured.path("text").asText(task) : task);
+            if (structured.path("quotes").isArray()) {
+                node.set("quotes", structured.path("quotes"));
+            }
+            if (structured.path("comments").isArray()) {
+                node.set("comments", structured.path("comments"));
+            }
+            // Studio attachment ids are not EVO-Code attachment ids; attachment content is
+            // carried in the rendered prompt text, so it is deliberately not forwarded here.
+            body = mapper.writeValueAsString(node);
+        }
+        requireJson(send("POST", "/api/v1/sessions/" + sessionId + "/start", body), 200,
                 "execution submission");
     }
 

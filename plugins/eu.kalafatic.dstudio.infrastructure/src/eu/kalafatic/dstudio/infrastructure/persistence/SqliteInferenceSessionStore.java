@@ -108,13 +108,14 @@ public class SqliteInferenceSessionStore implements InferenceSessionStore {
     @Override
     public void addMessage(InferenceSessionMessage message) {
         try (PreparedStatement ps = connection.prepareStatement(
-                "INSERT INTO inference_messages (id, session_id, role, content, created_at) "
-                        + "VALUES (?, ?, ?, ?, ?)")) {
+                "INSERT INTO inference_messages (id, session_id, role, content, created_at,"
+                        + " metadata_json) VALUES (?, ?, ?, ?, ?, ?)")) {
             ps.setString(1, message.id());
             ps.setString(2, message.sessionId());
             ps.setString(3, message.role());
             ps.setString(4, message.content());
             ps.setString(5, message.createdAt().toString());
+            ps.setString(6, message.metadataJson());
             ps.executeUpdate();
         } catch (Exception e) {
             throw new IllegalStateException("Failed to add inference message: "
@@ -126,14 +127,15 @@ public class SqliteInferenceSessionStore implements InferenceSessionStore {
     public List<InferenceSessionMessage> listMessages(String sessionId) {
         List<InferenceSessionMessage> result = new ArrayList<>();
         try (PreparedStatement ps = connection.prepareStatement(
-                "SELECT id, session_id, role, content, created_at FROM inference_messages "
-                        + "WHERE session_id = ? ORDER BY rowid")) {
+                "SELECT id, session_id, role, content, created_at, metadata_json"
+                        + " FROM inference_messages WHERE session_id = ? ORDER BY rowid")) {
             ps.setString(1, sessionId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     result.add(new InferenceSessionMessage(rs.getString("id"),
                             rs.getString("session_id"), rs.getString("role"),
-                            rs.getString("content"), Instant.parse(rs.getString("created_at"))));
+                            rs.getString("content"), Instant.parse(rs.getString("created_at")),
+                            rs.getString("metadata_json")));
                 }
             }
             return result;
