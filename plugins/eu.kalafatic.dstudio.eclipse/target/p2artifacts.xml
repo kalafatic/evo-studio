@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?artifactRepository version='1.1.0'?>
+<artifacts size='1'>
+  <artifact classifier='osgi.bundle' id='eu.kalafatic.dstudio.eclipse' version='2.6.11.202612031949'>
+    <properties size='8'>
+      <property name='artifact.size' value='70984'/>
+      <property name='download.size' value='70984'/>
+      <property name='download.checksum.sha-512' value='ae25942a07614223c0bdd5cffb075c7088f8282f4ceb8a7cf3666600511fc18d9ed4cc9d7cdd160353600657d0bda7df92b032f89b2abcde4f34cbf664365ff4'/>
+      <property name='download.checksum.sha-256' value='68fbdd188ff383ab0689be79fa47b949cfd05cc505c808db7b4deace3dfd2a43'/>
+      <property name='maven-groupId' value='eu.kalafatic.dstudio'/>
+      <property name='maven-artifactId' value='eu.kalafatic.dstudio.eclipse'/>
+      <property name='maven-version' value='2.6.11-SNAPSHOT'/>
+      <property name='maven-type' value='eclipse-plugin'/>
+    </properties>
+  </artifact>
+</artifacts>

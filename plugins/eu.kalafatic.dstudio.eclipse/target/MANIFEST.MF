@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EVO-Studio Eclipse Context Integration
+Bundle-SymbolicName: eu.kalafatic.dstudio.eclipse
+Bundle-Version: 2.6.11.202612031949
+Bundle-ActivationPolicy: lazy
+Automatic-Module-Name: eu.kalafatic.dstudio.eclipse
+Require-Bundle: org.eclipse.core.runtime,org.eclipse.core.resources,org.
+ eclipse.core.jobs,org.eclipse.core.filebuffers,org.eclipse.text,org.ecl
+ ipse.equinox.common,org.eclipse.jdt.core,org.eclipse.jdt.core.manipulat
+ ion,org.eclipse.jdt.ui,org.eclipse.ltk.core.refactoring,org.eclipse.jfa
+ ce.text,org.eclipse.ui,org.eclipse.ui.workbench,org.eclipse.ui.editors,
+ org.eclipse.ui.ide
+Import-Package: com.fasterxml.jackson.databind,org.osgi.framework
+Export-Package: eu.kalafatic.dstudio.eclipse
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=25))"
+

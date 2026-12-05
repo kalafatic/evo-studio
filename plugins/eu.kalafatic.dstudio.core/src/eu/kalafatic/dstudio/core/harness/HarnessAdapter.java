@@ -26,5 +26,13 @@ public interface HarnessAdapter {
         return Map.of();
     }
 
+    /**
+     * Translates an EVO-Studio provider id to the harness-native runtime id. Harnesses
+     * with their own runtime namespace override this; the default keeps the id unchanged.
+     */
+    default String resolveProviderId(String requestedProviderId) {
+        return requestedProviderId == null ? "" : requestedProviderId;
+    }
+
     HarnessExecutionResult execute(HarnessExecutionRequest request, HarnessExecutionSink sink);
 }

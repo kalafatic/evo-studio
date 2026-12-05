@@ -5,7 +5,7 @@
          version="2.6.11.qualifier" type="features" includeLaunchers="true" autoMountHierarchy="true">
    <configIni use="default"/>
    <launcherArgs>
-      <programArgs>-consoleLog</programArgs>
+      <programArgs>-consoleLog -data @user.home/.dstudio/workspace</programArgs>
       <vmArgs>-Dorg.eclipse.swt.graphics.Resource.reportNonDisposed=true</vmArgs>
       <vmArgsMac>-XstartOnFirstThread -Dorg.eclipse.swt.internal.carbon.smallFonts</vmArgsMac>
    </launcherArgs>
@@ -36,6 +36,7 @@
       <plugin id="org.eclipse.equinox.simpleconfigurator" autoStart="true" startLevel="1" />
       <plugin id="org.eclipse.equinox.p2.ui.sdk" autoStart="true" startLevel="4" />
       <plugin id="eu.kalafatic.dstudio.infrastructure" autoStart="true" startLevel="3" />
+      <plugin id="eu.kalafatic.dstudio.eclipse" autoStart="true" startLevel="4" />
       <plugin id="eu.kalafatic.dstudio.application" autoStart="true" startLevel="4" />
       <plugin id="eu.kalafatic.dstudio.ui" autoStart="true" startLevel="4" />
    </configurations>

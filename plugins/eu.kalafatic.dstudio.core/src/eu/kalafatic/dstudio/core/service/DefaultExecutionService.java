@@ -157,9 +157,16 @@ public class DefaultExecutionService implements ExecutionService {
             Optional<InferenceEngineDescriptor> engine =
                     inferenceEngineRegistry.findEngine(providerId);
             if (engine.isEmpty()) {
-                throw new IllegalArgumentException("Unknown provider: " + providerId);
-            }
-            if (!engine.get().isEnabled()) {
+                // A harness may own its own runtime namespace (EVO-Code: enr-ollama,
+                // enr-openai). Accept an id the selected harness can explicitly map;
+                // reject everything else.
+                HarnessAdapter adapter = harnessRegistry == null ? null
+                        : harnessRegistry.findAdapter(request.harnessId()).orElse(null);
+                String mapped = adapter == null ? "" : adapter.resolveProviderId(providerId);
+                if (mapped.isBlank()) {
+                    throw new IllegalArgumentException("Unknown provider: " + providerId);
+                }
+            } else if (!engine.get().isEnabled()) {
                 throw new IllegalArgumentException("Provider is disabled: " + providerId);
             }
         }
@@ -261,14 +268,33 @@ public class DefaultExecutionService implements ExecutionService {
         }
         String diffText = result.diffText();
         Map<String, String> diffs = new LinkedHashMap<>();
-        if (diffText.isBlank() && diffService != null && snapshot != null) {
+        if (diffService != null && snapshot != null) {
+            // Per-file diffs are the review authority. Compute them even when the adapter
+            // supplied a combined diff, otherwise individual review files carry no patch.
             StringBuilder all = new StringBuilder();
             for (String file : modifiedFiles) {
                 String fileDiff = diffService.diffText(snapshot, workingDirectory, file);
-                diffs.put(file, fileDiff);
-                all.append(fileDiff).append('\n');
+                if (!fileDiff.isBlank()) {
+                    diffs.put(file, fileDiff);
+                    all.append(fileDiff).append('\n');
+                }
             }
-            diffText = all.toString();
+            if (diffText.isBlank()) {
+                diffText = all.toString();
+            }
+        }
+        if (result.awaitingApproval()) {
+            // The harness finished but its result is not verified/accepted: it awaits an
+            // explicit human decision. Never report this as COMPLETED.
+            task.markAwaitingApproval(result.summary());
+            store.updateExecution(task);
+            appendEvent(executionId, ExecutionEventType.EXECUTION_AWAITING_APPROVAL,
+                    "Execution awaiting approval", Map.of("modifiedFiles", modifiedFiles,
+                            "summary", result.summary() == null ? "" : result.summary()));
+            if (reviewStore != null && !modifiedFiles.isEmpty()) {
+                createReviewFor(executionId, modifiedFiles, diffs);
+            }
+            return;
         }
         task.markCompleted(result.summary(), result.exitCode());
         store.updateExecution(task);

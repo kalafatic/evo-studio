@@ -39,6 +39,8 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
     public static final String CONFIG_PROVIDER_ID = "providerId";
     public static final String CONFIG_MODEL = "model";
     public static final String CONFIG_TIMEOUT_SECONDS = "timeoutSeconds";
+    /** When true, mutating tools are blocked and the agent must propose an edit. */
+    public static final String CONFIG_REQUIRE_APPROVAL = "requireApproval";
 
     /**
      * Reserved execution-parameter key carrying a structured turn (JSON matching the
@@ -48,12 +50,20 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
     public static final String PARAM_STRUCTURED_INPUT = "dcode.structured";
 
     /**
+     * Authoritative live Eclipse IDE context snapshot collected by EVO-Studio. It is
+     * prepended to the task so the shared harness reasons over the real Workbench state
+     * instead of guessing file paths.
+     */
+    public static final String PARAM_ECLIPSE_CONTEXT = "eclipse.context";
+
+    /**
      * Family port convention: EVO-Code owns the 48xxx block (48080 default); it
      * must never point at EVO-Studio's own TEIP port (58xxx block, 58080 primary).
      */
     public static final String DEFAULT_ENDPOINT = "http://localhost:48080"; // EVO-Code owns 48xxx (48080)
 
     private final Map<String, String> config = new ConcurrentHashMap<>();
+    private volatile java.util.function.Supplier<Integer> pendingApprovals = () -> 0;
     private final ObjectMapper mapper = new ObjectMapper();
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10)).build();
@@ -64,6 +74,17 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
         config.put(CONFIG_PROVIDER_ID, "");
         config.put(CONFIG_MODEL, "");
         config.put(CONFIG_TIMEOUT_SECONDS, "1800");
+        config.put(CONFIG_REQUIRE_APPROVAL, "false");
+    }
+
+    /** Number of proposals waiting for a decision (wired to the Eclipse approval store). */
+    public void setPendingApprovalsSupplier(
+            java.util.function.Supplier<Integer> supplier) {
+        this.pendingApprovals = supplier == null ? () -> 0 : supplier;
+    }
+
+    private boolean approvalRequired() {
+        return "true".equalsIgnoreCase(config.getOrDefault(CONFIG_REQUIRE_APPROVAL, "false"));
     }
 
     @Override
@@ -122,6 +143,28 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
         }
     }
 
+    /**
+     * EVO-Studio inference-engine ids are not EVO-Code runtime ids. Map the known family
+     * names explicitly so an execution can select the ENR OpenAI-compatible proxy or the
+     * direct Ollama runtime without weakening provider validation. Unknown ids are
+     * rejected by returning an empty string.
+     */
+    @Override
+    public String resolveProviderId(String requestedProviderId) {
+        if (requestedProviderId == null || requestedProviderId.isBlank()) {
+            return "";
+        }
+        return switch (requestedProviderId) {
+            case "enr", "enr-native" -> "enr";
+            case "enr-ollama" -> "enr-ollama";
+            case "enr-openai" -> "enr-openai";
+            case "ollama" -> "ollama";
+            // EVO-Studio's OpenAI-compatible engine is backed by ENR's /v1 gateway.
+            case "openai" -> "enr-openai";
+            default -> "";
+        };
+    }
+
     @Override
     public void updateConfiguration(Map<String, String> configuration) {
         if (configuration != null) {
@@ -177,18 +220,52 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
                     request.workingDirectory().toAbsolutePath().toString());
             String model = request.model() != null && !request.model().isBlank()
                     ? request.model() : config.getOrDefault(CONFIG_MODEL, "");
+            String requestedProvider = request.providerId() == null
+                    || request.providerId().isBlank()
+                            ? config.getOrDefault(CONFIG_PROVIDER_ID, "")
+                            : request.providerId();
+            String providerId = resolveProviderId(requestedProvider);
+            if (!requestedProvider.isBlank() && providerId.isBlank()) {
+                return HarnessExecutionResult.error(-1,
+                        "EVO-Code cannot map provider '" + requestedProvider
+                                + "' to a runtime");
+            }
             sessionId = createSession("EVO-Studio execution " + sanitize(request.taskId()),
-                    workspaceId, config.getOrDefault(CONFIG_PROVIDER_ID, ""), model);
+                    workspaceId, providerId, model);
             String effectivePrompt = request.prompt() != null && !request.prompt().isBlank()
                     ? request.prompt() : request.instruction();
+            String eclipseContext = request.executionParameters()
+                    .getOrDefault(PARAM_ECLIPSE_CONTEXT, "");
+            if (eclipseContext != null && !eclipseContext.isBlank()) {
+                String bounded = eclipseContext.length() > 8000
+                        ? eclipseContext.substring(0, 8000) + "…(truncated)" : eclipseContext;
+                effectivePrompt = "Eclipse IDE context (live snapshot captured by "
+                        + "EVO-Studio; authoritative for the active project, editor and "
+                        + "selection. Use the eclipse_* tools for a fresh snapshot before "
+                        + "modifying source):\n" + bounded + "\n\nTask: " + effectivePrompt;
+            }
             String structured = request.executionParameters()
                     .getOrDefault(PARAM_STRUCTURED_INPUT, "");
-            startSession(sessionId, effectivePrompt, structured);
+            List<String> blocked = approvalRequired()
+                    ? List.of("edit_file", "write_file", "shell", "git_commit",
+                            "java_rename", "eclipse_apply_proposal")
+                    : List.of();
+            if (approvalRequired()) {
+                effectivePrompt = "APPROVAL POLICY (mandatory): do not modify, rename or "
+                        + "write any source file, and do not run shell commands that "
+                        + "could modify files. Analyze using read-only tools, then call "
+                        + "eclipse_propose_edit with path, oldText, newText and a reason "
+                        + "to produce a reviewable proposal. End with a final message. "
+                        + "The user must approve before any change is applied.\n\n"
+                        + effectivePrompt;
+            }
+            startSession(sessionId, effectivePrompt, structured, blocked);
             sink.emit(ExecutionEventType.EXECUTION_LOG,
                     "EVO-Code session " + sessionId + " submitted");
 
             long deadline = System.currentTimeMillis() + effectiveTimeout.toMillis();
             int loggedMessages = 0;
+            int loggedToolCalls = 0;
             while (true) {
                 if (request.cancellationSupplier().getAsBoolean()) {
                     cancelSession(sessionId);
@@ -207,15 +284,53 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
                 }
                 loggedMessages = messages.size();
 
+                // Structured tool events: EVO-Code records every tool call through its
+                // single ToolEngine; forward new calls so EVO-Studio can display tool
+                // execution instead of only free-form log lines.
+                List<JsonNode> toolCalls = toolCalls(sessionId);
+                for (int i = loggedToolCalls; i < toolCalls.size(); i++) {
+                    JsonNode call = toolCalls.get(i);
+                    String toolName = call.path("toolName").asText("");
+                    String callState = call.path("state").asText("");
+                    String error = call.path("errorMessage").asText("");
+                    Map<String, Object> data = new LinkedHashMap<>();
+                    data.put("tool", toolName);
+                    data.put("state", callState);
+                    if (!error.isBlank()) {
+                        data.put("error", error);
+                    }
+                    sink.emit(ExecutionEventType.TOOL_INVOKED,
+                            toolName + " " + callState, data);
+                }
+                loggedToolCalls = toolCalls.size();
+
                 String state = sessionState(sessionId);
                 switch (state) {
-                    case "COMPLETED", "WAITING_FOR_APPROVAL" -> {
+                    case "WAITING_FOR_APPROVAL" -> {
                         ChangeResult changes = changes(sessionId);
                         String summary = lastMessage(messages);
-                        if ("WAITING_FOR_APPROVAL".equals(state)) {
-                            summary = summary.isBlank()
-                                    ? "Execution completed with changes pending review"
-                                    : summary + " (changes pending review)";
+                        summary = summary.isBlank()
+                                ? "Execution finished with changes pending review"
+                                : summary + " (changes pending review)";
+                        sink.progress(1.0, "awaiting approval");
+                        sink.emit(ExecutionEventType.EXECUTION_AWAITING_APPROVAL, summary,
+                                Map.of("modifiedFiles", changes.files()));
+                        return HarnessExecutionResult.pendingApproval(
+                                "EVO-Code execution awaiting approval: " + summary,
+                                changes.files(), changes.diff());
+                    }
+                    case "COMPLETED" -> {
+                        ChangeResult changes = changes(sessionId);
+                        String summary = lastMessage(messages);
+                        if (approvalRequired() && pendingApprovals.get() > 0) {
+                            // Analysis finished, but a protected modification is awaiting
+                            // authorization. This is not a completion.
+                            sink.progress(1.0, "awaiting approval");
+                            sink.emit(ExecutionEventType.EXECUTION_AWAITING_APPROVAL,
+                                    "Proposal awaiting approval", Map.of());
+                            return HarnessExecutionResult.pendingApproval(
+                                    "Proposal awaiting approval: " + summary,
+                                    changes.files(), changes.diff());
                         }
                         sink.progress(1.0, "completed");
                         sink.emit(ExecutionEventType.EXECUTION_COMPLETED, summary,
@@ -254,8 +369,8 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
 
     private String createWorkspace(String name, String rootPath) throws Exception {
         String body = mapper.writeValueAsString(Map.of("name", name, "rootPath", rootPath));
-        JsonNode node = requireJson(send("POST", "/api/v1/workspaces", body), 200,
-                "workspace creation");
+        JsonNode node = requireJson(sendWithRetry("POST", "/api/v1/workspaces", body),
+                200, "workspace creation");
         return node.path("id").asText("");
     }
 
@@ -263,8 +378,42 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
             throws Exception {
         String body = mapper.writeValueAsString(Map.of("name", name,
                 "localPath", localPath, "accessPolicy", "READ_WRITE"));
-        requireJson(send("POST", "/api/v1/workspaces/" + workspaceId
+        requireJson(sendWithRetry("POST", "/api/v1/workspaces/" + workspaceId
                 + "/repositories", body), 200, "repository registration");
+    }
+
+    /**
+     * EVO-Code persists workspace and repository rows in two immediately consecutive
+     * SQLite write transactions. The second write can lose the WAL writer race and fail
+     * with "Database transaction failed" when a client registers a repository right after
+     * creating the workspace (observed live: HTTP 400 within milliseconds of the create).
+     * Registration is idempotent for a new workspace, so retry the transient lock briefly
+     * instead of failing the whole execution. Genuine validation errors are returned
+     * unchanged on the first attempt.
+     */
+    private HttpResponse<String> sendWithRetry(String method, String path, String body)
+            throws Exception {
+        HttpResponse<String> response = send(method, path, body);
+        for (int attempt = 1; attempt <= 4 && isTransientDatabaseFailure(response);
+                attempt++) {
+            Thread.sleep(150L * attempt);
+            response = send(method, path, body);
+        }
+        return response;
+    }
+
+    private static boolean isTransientDatabaseFailure(HttpResponse<String> response) {
+        if (response == null) {
+            return false;
+        }
+        int status = response.statusCode();
+        if (status != 400 && status != 409 && status != 500 && status != 503) {
+            return false;
+        }
+        String body = response.body();
+        return body != null && (body.contains("Database transaction failed")
+                || body.contains("database is locked")
+                || body.contains("SQLITE_BUSY"));
     }
 
     private String createSession(String title, String workspaceId, String providerId,
@@ -283,11 +432,17 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
         return node.path("id").asText("");
     }
 
-    private void startSession(String sessionId, String task, String structuredJson)
+    private void startSession(String sessionId, String task, String structuredJson,
+                              List<String> blockedTools)
             throws Exception {
         String body;
         if (structuredJson == null || structuredJson.isBlank()) {
-            body = mapper.writeValueAsString(Map.of("task", task));
+            Map<String, Object> payload = new LinkedHashMap<>();
+            payload.put("task", task);
+            if (blockedTools != null && !blockedTools.isEmpty()) {
+                payload.put("blockedTools", blockedTools);
+            }
+            body = mapper.writeValueAsString(payload);
         } else {
             JsonNode structured = mapper.readTree(structuredJson);
             com.fasterxml.jackson.databind.node.ObjectNode node = mapper.createObjectNode();
@@ -298,6 +453,9 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
             }
             if (structured.path("comments").isArray()) {
                 node.set("comments", structured.path("comments"));
+            }
+            if (blockedTools != null && !blockedTools.isEmpty()) {
+                node.set("blockedTools", mapper.valueToTree(blockedTools));
             }
             // Studio attachment ids are not EVO-Code attachment ids; attachment content is
             // carried in the rendered prompt text, so it is deliberately not forwarded here.
@@ -312,6 +470,19 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
             send("POST", "/api/v1/sessions/" + sessionId + "/cancel", "{}");
         } catch (Exception ignored) {
         }
+    }
+
+    private List<JsonNode> toolCalls(String sessionId) throws Exception {
+        HttpResponse<String> response = send("GET", "/api/v1/sessions/" + sessionId
+                + "/toolcalls", null);
+        if (response.statusCode() != 200) {
+            return List.of();
+        }
+        List<JsonNode> calls = new ArrayList<>();
+        for (JsonNode call : mapper.readTree(response.body())) {
+            calls.add(call);
+        }
+        return calls;
     }
 
     private String sessionState(String sessionId) throws Exception {
@@ -340,7 +511,10 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
         StringBuilder diff = new StringBuilder();
         for (JsonNode repository : node.path("repositories")) {
             for (JsonNode file : repository.path("changedFiles")) {
-                files.add(file.asText(""));
+                String path = file.asText("");
+                if (!isBuildArtifact(path)) {
+                    files.add(path);
+                }
             }
             String repositoryDiff = repository.path("diff").asText("");
             if (!repositoryDiff.isBlank()) {
@@ -354,6 +528,17 @@ public class DCodeHarnessAdapter implements HarnessAdapter {
     }
 
     private record ChangeResult(List<String> files, String diff) {
+    }
+
+    private static boolean isBuildArtifact(String path) {
+        if (path == null || path.isBlank()) {
+            return true;
+        }
+        String normalized = path.replace('\\', '/');
+        return normalized.startsWith("target/") || normalized.contains("/target/")
+                || normalized.endsWith(".class") || normalized.endsWith(".lst")
+                || normalized.endsWith(".jar") || normalized.endsWith(".classpath")
+                || normalized.startsWith(".settings/");
     }
 
     private JsonNode requireJson(HttpResponse<String> response, int expected,

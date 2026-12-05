@@ -123,6 +123,17 @@ public class ExecutionTask {
         this.statusMessage = reason == null ? "Timed out" : reason;
     }
 
+    /**
+     * Terminal for the delegated run: the harness produced changes that require an
+     * explicit human authorization. This is NOT a verified completion.
+     */
+    public void markAwaitingApproval(String reason) {
+        this.status = ExecutionStatus.WAITING_FOR_APPROVAL;
+        this.completedAt = Instant.now();
+        this.statusMessage = reason == null ? "Awaiting approval" : reason;
+        this.progress = 1.0;
+    }
+
     public void markNotResumed(String reason) {
         this.status = ExecutionStatus.FAILED;
         this.completedAt = Instant.now();
@@ -131,6 +142,7 @@ public class ExecutionTask {
 
     public boolean isTerminal() {
         return status == ExecutionStatus.COMPLETED || status == ExecutionStatus.FAILED
-                || status == ExecutionStatus.CANCELLED || status == ExecutionStatus.TIMED_OUT;
+                || status == ExecutionStatus.CANCELLED || status == ExecutionStatus.TIMED_OUT
+                || status == ExecutionStatus.WAITING_FOR_APPROVAL;
     }
 }

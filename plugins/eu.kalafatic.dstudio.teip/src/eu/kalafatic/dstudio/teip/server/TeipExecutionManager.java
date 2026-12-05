@@ -31,6 +31,8 @@ public class TeipExecutionManager {
     public static final String PARAM_AGENT = "agent";
     public static final String PARAM_AUTO_APPROVE = "autoApprove";
     public static final String PARAM_TOOL_PERMISSIONS = "toolPermissions";
+    /** Authoritative live IDE context snapshot injected into the harness request. */
+    public static final String PARAM_ECLIPSE_CONTEXT = "eclipse.context";
 
     private final HarnessRegistry harnessRegistry;
     private final ExecutionService executionService;
@@ -38,6 +40,7 @@ public class TeipExecutionManager {
     private final DStudioConfiguration configuration;
     private final AgentProfileRegistry agentProfileRegistry;
     private final Instant startedAt = Instant.now();
+    private volatile java.util.function.Supplier<String> eclipseContextSupplier;
 
     public TeipExecutionManager(HarnessRegistry harnessRegistry,
             ExecutionService executionService, ReviewService reviewService,
@@ -53,6 +56,15 @@ public class TeipExecutionManager {
         this.reviewService = reviewService;
         this.configuration = configuration;
         this.agentProfileRegistry = agentProfileRegistry;
+    }
+
+    /**
+     * Supplies the current Eclipse IDE context snapshot. It is attached to every execution
+     * that does not provide its own {@code eclipse.context} parameter. Failures are
+     * non-fatal: an execution must not be blocked because the IDE context is unavailable.
+     */
+    public void setEclipseContextSupplier(java.util.function.Supplier<String> supplier) {
+        this.eclipseContextSupplier = supplier;
     }
 
     public TeipWire.HealthResponse health() {
@@ -214,6 +226,27 @@ public class TeipExecutionManager {
         if (existing.isPresent()) {
             return new CreateOutcome(existing.get(), true);
         }
+        Map<String, String> executionParameters = new java.util.LinkedHashMap<>();
+        if (request.parameters() != null) {
+            request.parameters().forEach((key, value) -> {
+                if (key != null && value != null) {
+                    executionParameters.put(key, String.valueOf(value));
+                }
+            });
+        }
+        // Attach the live IDE context once. Callers may supply their own snapshot,
+        // which is authoritative; never overwrite it.
+        if (!executionParameters.containsKey(PARAM_ECLIPSE_CONTEXT)
+                && eclipseContextSupplier != null) {
+            try {
+                String snapshot = eclipseContextSupplier.get();
+                if (snapshot != null && !snapshot.isBlank()) {
+                    executionParameters.put(PARAM_ECLIPSE_CONTEXT, snapshot);
+                }
+            } catch (RuntimeException e) {
+                // Context collection must never block engineering execution.
+            }
+        }
         ExecutionService.ExecutionRequest executionRequest =
                 new ExecutionService.ExecutionRequest(harnessId,
                         request.caller() == null ? null : request.caller().projectId(),
@@ -222,7 +255,7 @@ public class TeipExecutionManager {
                         autoApprove, workingDirectory, timeout,
                         providerId == null ? "" : providerId,
                         agentProfileId == null ? "" : agentProfileId,
-                        Map.of(), toolPermissions);
+                        executionParameters, toolPermissions);
         ExecutionTask task = executionService.submit(executionRequest);
         return new CreateOutcome(task, false);
     }
@@ -333,9 +366,22 @@ public class TeipExecutionManager {
     private TeipWire.StatusResponse statusResponse(ExecutionTask task) {
         Map<String, Object> details = new LinkedHashMap<>();
         details.put("harnessId", task.getHarnessId());
+        // TEIP 1.1 §7 requires explicit diagnostics for failed executions. The persisted
+        // error message is authoritative; statusMessage is only a phase label.
+        String statusMessage = task.getStatusMessage();
+        String errorMessage = task.getErrorMessage();
+        if ((task.getStatus() == eu.kalafatic.dstudio.core.model.ExecutionStatus.FAILED
+                || task.getStatus() == eu.kalafatic.dstudio.core.model.ExecutionStatus.TIMED_OUT)
+                && errorMessage != null && !errorMessage.isBlank()) {
+            statusMessage = errorMessage;
+        }
+        if (errorMessage != null && !errorMessage.isBlank()) {
+            details.put("errorMessage", errorMessage);
+        }
+        details.put("exitCode", task.getExitCode());
         return new TeipWire.StatusResponse(TeipWire.PROTOCOL, TeipWire.VERSION, task.getId(),
                 externalStatus(task.getStatus()), null, null, task.getProgress(),
-                task.getStatusMessage(), task.getCreatedAt().toString(),
+                statusMessage, task.getCreatedAt().toString(),
                 task.getStartedAt() == null ? null : task.getStartedAt().toString(),
                 task.getCompletedAt() == null ? null : task.getCompletedAt().toString(),
                 task.isTerminal() ? -1 : 0, details);
@@ -345,6 +391,7 @@ public class TeipExecutionManager {
         return switch (status) {
             case QUEUED -> "QUEUED";
             case RUNNING -> "RUNNING";
+            case WAITING_FOR_APPROVAL -> "WAITING_FOR_APPROVAL";
             case COMPLETED -> "COMPLETED";
             case FAILED, TIMED_OUT -> "FAILED";
             case CANCELLED -> "CANCELLED";
@@ -360,9 +407,18 @@ public class TeipExecutionManager {
                 Math.max(0, afterSequence), capped);
         List<TeipWire.Event> events = new ArrayList<>();
         for (ExecutionEvent event : loaded) {
+            // TEIP carries free-form event details in `data`; preserve the human-readable
+            // event message there so replay consumers (RCP view, web UI, family clients)
+            // can display execution progress instead of empty payloads.
+            Map<String, Object> data = new LinkedHashMap<>(event.data() == null
+                    ? Map.of() : event.data());
+            if (event.message() != null && !event.message().isBlank()
+                    && !data.containsKey("message")) {
+                data.put("message", event.message());
+            }
             events.add(new TeipWire.Event("evt-" + event.sequence(), executionId,
                     event.sequence(), event.type().name(), event.timestamp().toString(),
-                    null, event.data()));
+                    null, data));
         }
         long nextSequence = events.isEmpty() ? Math.max(0, afterSequence)
                 : events.get(events.size() - 1).sequence() + 1;

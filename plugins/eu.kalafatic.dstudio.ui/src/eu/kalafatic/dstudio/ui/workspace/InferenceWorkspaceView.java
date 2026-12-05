@@ -731,6 +731,11 @@ public final class InferenceWorkspaceView extends ViewPart implements ChatWorksp
                     StatusKind.BUSY);
             case TOOL_INVOKED -> ui.addStatusEntry("Tool: " + event.message(),
                     StatusKind.BUSY);
+            case EXECUTION_AWAITING_APPROVAL -> {
+                taskBusy = false;
+                ui.addStatusEntry("Awaiting approval: " + event.message(),
+                        StatusKind.INFO);
+            }
             case EXECUTION_COMPLETED -> finishTask(true, event);
             case EXECUTION_FAILED, EXECUTION_CANCELLED -> finishTask(false, event);
             default -> { /* ignore */ }

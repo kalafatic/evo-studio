@@ -39,6 +39,9 @@ class DCodeHarnessAdapterTest {
     private final AtomicReference<String> stubState = new AtomicReference<>("COMPLETED");
     private final AtomicBoolean cancelReceived = new AtomicBoolean(false);
     private final AtomicReference<String> startBody = new AtomicReference<>("");
+    private final AtomicReference<String> sessionCreateBody = new AtomicReference<>("");
+    private final java.util.concurrent.atomic.AtomicInteger repositoryFailures =
+            new java.util.concurrent.atomic.AtomicInteger();
 
     private static class RecordingSink implements HarnessExecutionSink {
         final List<String> lines = new ArrayList<>();
@@ -71,6 +74,8 @@ class DCodeHarnessAdapterTest {
         stubState.set("COMPLETED");
         cancelReceived.set(false);
         startBody.set("");
+        sessionCreateBody.set("");
+        repositoryFailures.set(0);
         stubServer = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         stubServer.createContext("/health", exchange -> respond(exchange, 200,
                 "{\"application\":\"DCODE\",\"status\":\"UP\"}"));
@@ -81,6 +86,13 @@ class DCodeHarnessAdapterTest {
                 return;
             }
             if (path.equals("/api/v1/workspaces/ws-stub-1/repositories")) {
+                if (repositoryFailures.getAndUpdate(value -> Math.max(0, value - 1)) > 0) {
+                    // EVO-Code loses the WAL writer race when a repository is registered
+                    // immediately after workspace creation.
+                    respond(exchange, 400, "{\"code\":\"VALIDATION_FAILED\","
+                            + "\"message\":\"Database transaction failed\"}");
+                    return;
+                }
                 respond(exchange, 200, "{\"id\":\"ws-stub-1\"}");
                 return;
             }
@@ -89,6 +101,8 @@ class DCodeHarnessAdapterTest {
         stubServer.createContext("/api/v1/sessions", exchange -> {
             String path = exchange.getRequestURI().getPath();
             if (path.equals("/api/v1/sessions")) {
+                sessionCreateBody.set(new String(exchange.getRequestBody().readAllBytes(),
+                        StandardCharsets.UTF_8));
                 respond(exchange, 200, "{\"id\":\"sess-stub-1\",\"state\":\"CREATED\"}");
                 return;
             }
@@ -117,7 +131,8 @@ class DCodeHarnessAdapterTest {
             if (path.equals("/api/v1/sessions/sess-stub-1/changes")) {
                 respond(exchange, 200,
                         "{\"repositories\":[{\"name\":\"repo\","
-                        + "\"changedFiles\":[\"src/Changed.java\"],"
+                        + "\"changedFiles\":[\"src/Changed.java\","
+                        + "\"target/classes/X.class\",\".gitignore\"],"
                         + "\"diff\":\"diff --git a/src/Changed.java\"}]}");
                 return;
             }
@@ -181,7 +196,13 @@ class DCodeHarnessAdapterTest {
                 Duration.ofMinutes(1), () -> false), sink);
         assertTrue(result.success(), result.errorMessage());
         assertTrue(result.handled());
-        assertEquals(1, result.modifiedFiles().size());
+        assertEquals(2, result.modifiedFiles().size(), result.modifiedFiles().toString());
+        assertTrue(result.modifiedFiles().contains("src/Changed.java"));
+        assertTrue(result.modifiedFiles().contains(".gitignore"));
+        assertFalse(result.modifiedFiles().stream()
+                        .anyMatch(file -> file.startsWith("target/")
+                                || file.endsWith(".class")),
+                "build artifacts must not be part of a review payload");
         assertEquals("src/Changed.java", result.modifiedFiles().get(0));
         assertTrue(result.diffText().contains("diff --git"));
         assertTrue(result.summary().contains("stub summary"));
@@ -205,6 +226,55 @@ class DCodeHarnessAdapterTest {
         assertTrue(body.contains("\"quotes\""), body);
         assertTrue(body.contains("\"comments\""), body);
         assertFalse(body.contains("\"task\""), body);
+    }
+
+    @Test
+    void retriesTransientRepositoryRegistrationFailure() {
+        // Live defect: EVO-Code's workspace create + repository add are two consecutive
+        // SQLite writes and the second one can lose the WAL writer race. Registration is
+        // retried so a transient lock does not fail an otherwise valid execution.
+        repositoryFailures.set(2);
+        HarnessExecutionResult result = adapter().execute(new HarnessExecutionRequest(
+                "task-retry", tempDir, "instruction", "prompt", null, null, false,
+                Duration.ofMinutes(1), () -> false), new RecordingSink());
+        assertTrue(result.success(), result.errorMessage());
+        assertEquals(0, repositoryFailures.get());
+    }
+
+    @Test
+    void mapsEvoStudioProviderIdToDCodeRuntime() {
+        HarnessExecutionResult result = adapter().execute(new HarnessExecutionRequest(
+                "task-provider", tempDir, "instruction", "prompt",
+                "ollama:qwen3-coder-30b-128k:latest", null, false,
+                Duration.ofMinutes(1), () -> false, "openai", "", "", List.of(), Map.of()),
+                new RecordingSink());
+        assertTrue(result.success(), result.errorMessage());
+        assertTrue(sessionCreateBody.get().contains("enr-openai"),
+                sessionCreateBody.get());
+    }
+
+    @Test
+    void injectsEclipseContextIntoHarnessPrompt() {
+        HarnessExecutionResult result = adapter().execute(new HarnessExecutionRequest(
+                "task-context", tempDir, "instruction", "fix the method", null, null,
+                false, Duration.ofMinutes(1), () -> false, "", "", "", List.of(),
+                Map.of("eclipse.context", "capturedAt=now; eclipseProjects=[acc-java]")),
+                new RecordingSink());
+        assertTrue(result.success(), result.errorMessage());
+        assertTrue(startBody.get().contains("Eclipse IDE context"), startBody.get());
+        assertTrue(startBody.get().contains("eclipseProjects=[acc-java]"),
+                startBody.get());
+    }
+
+    @Test
+    void waitingForApprovalIsReportedAsPendingNotCompleted() {
+        stubState.set("WAITING_FOR_APPROVAL");
+        HarnessExecutionResult result = adapter().execute(new HarnessExecutionRequest(
+                "task-pending", tempDir, "instruction", "prompt", null, null, false,
+                Duration.ofMinutes(1), () -> false), new RecordingSink());
+        assertTrue(result.success(), result.errorMessage());
+        assertTrue(result.awaitingApproval(),
+                "WAITING_FOR_APPROVAL must not be reported as a verified completion");
     }
 
     @Test

@@ -24,6 +24,7 @@ p2.eclipse.plugin:org.eclipse.core.resources:eclipse-plugin @ /home/petr/.m2/rep
 p2.eclipse.plugin:org.eclipse.core.runtime:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.core.runtime/3.34.100.v20251111-1421/org.eclipse.core.runtime-3.34.100.v20251111-1421.jar
 p2.eclipse.plugin:org.eclipse.core.variables:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.core.variables/3.6.700.v20250913-1442/org.eclipse.core.variables-3.6.700.v20250913-1442.jar
 p2.eclipse.plugin:org.eclipse.debug.core:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.debug.core/3.23.200.v20251107-0507/org.eclipse.debug.core-3.23.200.v20251107-0507.jar
+p2.eclipse.plugin:org.eclipse.debug.ui:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.debug.ui/3.19.100.v20251114-0802/org.eclipse.debug.ui-3.19.100.v20251114-0802.jar
 p2.eclipse.plugin:org.eclipse.e4.core.commands:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.e4.core.commands/1.1.700.v20250916-0927/org.eclipse.e4.core.commands-1.1.700.v20250916-0927.jar
 p2.eclipse.plugin:org.eclipse.e4.core.contexts:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.e4.core.contexts/1.13.200.v20250609-0437/org.eclipse.e4.core.contexts-1.13.200.v20250609-0437.jar
 p2.eclipse.plugin:org.eclipse.e4.core.di.annotations:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.e4.core.di.annotations/1.8.400.v20240413-1529/org.eclipse.e4.core.di.annotations-1.8.400.v20240413-1529.jar
@@ -68,6 +69,12 @@ p2.eclipse.plugin:org.eclipse.equinox.preferences:eclipse-plugin @ /home/petr/.m
 p2.eclipse.plugin:org.eclipse.equinox.registry:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.equinox.registry/3.12.600.v20250906-0651/org.eclipse.equinox.registry-3.12.600.v20250906-0651.jar
 p2.eclipse.plugin:org.eclipse.equinox.security:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.equinox.security/1.4.700.v20250622-1644/org.eclipse.equinox.security-1.4.700.v20250622-1644.jar
 p2.eclipse.plugin:org.eclipse.help:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.help/3.10.600.v20250613-0437/org.eclipse.help-3.10.600.v20250613-0437.jar
+p2.eclipse.plugin:org.eclipse.jdt.core.compiler.batch:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jdt.core.compiler.batch/3.44.0.v20251118-1623/org.eclipse.jdt.core.compiler.batch-3.44.0.v20251118-1623.jar
+p2.eclipse.plugin:org.eclipse.jdt.core.manipulation:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jdt.core.manipulation/1.23.200.v20251125-1647/org.eclipse.jdt.core.manipulation-1.23.200.v20251125-1647.jar
+p2.eclipse.plugin:org.eclipse.jdt.core:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jdt.core/3.44.0.v20251118-1842/org.eclipse.jdt.core-3.44.0.v20251118-1842.jar
+p2.eclipse.plugin:org.eclipse.jdt.debug:eclipse-plugin:jdimodel.jar @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jdt.debug/3.25.0.v20251031-2243/org.eclipse.jdt.debug-3.25.0.v20251031-2243.jar
+p2.eclipse.plugin:org.eclipse.jdt.launching:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jdt.launching/3.24.0.v20251031-2243/org.eclipse.jdt.launching-3.24.0.v20251031-2243.jar
+p2.eclipse.plugin:org.eclipse.jdt.ui:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jdt.ui/3.36.0.v20251114-2328/org.eclipse.jdt.ui-3.36.0.v20251114-2328.jar
 p2.eclipse.plugin:org.eclipse.jface.databinding:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jface.databinding/1.15.400.v20250925-0701/org.eclipse.jface.databinding-1.15.400.v20250925-0701.jar
 p2.eclipse.plugin:org.eclipse.jface.notifications:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jface.notifications/0.7.500.v20250919-0627/org.eclipse.jface.notifications-0.7.500.v20250919-0627.jar
 p2.eclipse.plugin:org.eclipse.jface.text:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.jface.text/3.29.0.v20251112-0859/org.eclipse.jface.text-3.29.0.v20251112-0859.jar
@@ -91,7 +98,9 @@ p2.eclipse.plugin:org.eclipse.ui.console:eclipse-plugin @ /home/petr/.m2/reposit
 p2.eclipse.plugin:org.eclipse.ui.editors:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.editors/3.20.200.v20251125-0939/org.eclipse.ui.editors-3.20.200.v20251125-0939.jar
 p2.eclipse.plugin:org.eclipse.ui.forms:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.forms/3.13.700.v20251009-1850/org.eclipse.ui.forms-3.13.700.v20251009-1850.jar
 p2.eclipse.plugin:org.eclipse.ui.ide:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.ide/3.22.800.v20251112-0859/org.eclipse.ui.ide-3.22.800.v20251112-0859.jar
+p2.eclipse.plugin:org.eclipse.ui.navigator.resources:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.navigator.resources/3.9.900.v20250924-1033/org.eclipse.ui.navigator.resources-3.9.900.v20250924-1033.jar
 p2.eclipse.plugin:org.eclipse.ui.navigator:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.navigator/3.13.300.v20250924-1052/org.eclipse.ui.navigator-3.13.300.v20250924-1052.jar
+p2.eclipse.plugin:org.eclipse.ui.views.properties.tabbed:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.views.properties.tabbed/3.10.500.v20250924-1036/org.eclipse.ui.views.properties.tabbed-3.10.500.v20250924-1036.jar
 p2.eclipse.plugin:org.eclipse.ui.views:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.views/3.12.800.v20250924-1436/org.eclipse.ui.views-3.12.800.v20250924-1436.jar
 p2.eclipse.plugin:org.eclipse.ui.workbench.texteditor:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.workbench.texteditor/3.19.400.v20251105-0815/org.eclipse.ui.workbench.texteditor-3.19.400.v20251105-0815.jar
 p2.eclipse.plugin:org.eclipse.ui.workbench:eclipse-plugin @ /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.ui.workbench/3.137.0.v20251114-0005/org.eclipse.ui.workbench-3.137.0.v20251114-0005.jar

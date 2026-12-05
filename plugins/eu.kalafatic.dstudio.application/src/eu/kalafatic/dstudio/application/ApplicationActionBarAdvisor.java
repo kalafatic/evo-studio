@@ -182,6 +182,16 @@ public class ApplicationActionBarAdvisor extends ActionBarAdvisor {
         menu.add(getAction(ActionFactory.PASTE.getId()));
         menu.add(getAction(ActionFactory.DELETE.getId()));
         menu.add(getAction(ActionFactory.SELECT_ALL.getId()));
+        // Groups required by the standard text/Java editor action contributors.
+        // Without them JDT's editor contributor throws "can't find find.ext" and the
+        // editor is replaced by an ErrorEditorPart (live defect: no Java selection).
+        menu.add(new org.eclipse.jface.action.Separator(
+                IWorkbenchActionConstants.FIND_EXT));
+        menu.add(new org.eclipse.jface.action.Separator(
+                IWorkbenchActionConstants.PRINT_EXT));
+        menu.add(new org.eclipse.jface.action.Separator(
+                IWorkbenchActionConstants.MB_ADDITIONS));
+        menu.add(new org.eclipse.jface.action.Separator("additions2"));
         return menu;
     }
 

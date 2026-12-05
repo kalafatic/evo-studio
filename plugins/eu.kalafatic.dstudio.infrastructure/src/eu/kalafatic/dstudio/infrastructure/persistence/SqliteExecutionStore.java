@@ -185,6 +185,7 @@ public class SqliteExecutionStore implements ExecutionStore {
                 task.markRunning();
                 task.updateProgress(rs.getDouble("progress"), statusMessage);
             }
+            case WAITING_FOR_APPROVAL -> task.markAwaitingApproval(statusMessage);
             case COMPLETED -> task.markCompleted(summary == null ? "" : summary, exitCode);
             case FAILED -> task.markFailed(errorMessage == null ? "" : errorMessage, exitCode);
             case CANCELLED -> task.markCancelled(statusMessage);

@@ -83,3 +83,13 @@ Command-line arguments:  -os linux -ws gtk -arch x86_64 -consoleLog -consoleLog
 
 !ENTRY org.eclipse.core.resources 2 10035 2026-11-27 21:41:43.784
 !MESSAGE The workspace exited with unsaved changes in the previous session; refreshing workspace to recover changes.
+!SESSION 2026-12-03 18:46:33.228 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=25.0.5.1
+java.vendor=Ubuntu
+BootLoader constants: OS=linux, ARCH=x86_64, WS=gtk, NL=en_US
+Framework arguments:  -application eu.kalafatic.dstudio.application.server
+Command-line arguments:  -os linux -ws gtk -arch x86_64 -consoleLog -consoleLog -application eu.kalafatic.dstudio.application.server
+
+!ENTRY org.eclipse.core.resources 2 10035 2026-12-03 18:46:36.072
+!MESSAGE The workspace exited with unsaved changes in the previous session; refreshing workspace to recover changes.

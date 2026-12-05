@@ -74,6 +74,8 @@ public class DStudioLifecycleCoordinator {
     private volatile HarnessRegistry harnessRegistry;
     private volatile InferenceEngineRegistry inferenceEngineRegistry;
     private volatile InferenceService inferenceService;
+    /** Eclipse-native workspace/Workbench context and tool surface (lazy services). */
+    private volatile eu.kalafatic.dstudio.eclipse.EclipseToolService eclipseToolService;
     private volatile ExecutionService executionService;
     private volatile ProjectService projectService;
     private volatile ReviewService reviewService;
@@ -227,6 +229,20 @@ public class DStudioLifecycleCoordinator {
                 databaseManager.connection());
         inferenceService = new DefaultInferenceService(inferenceEngineRegistry, sessionStore,
                 eventBus);
+        // Eclipse-native integration: live workspace/Workbench context and tools. The
+        // services are lazy; headless mode degrades to workspace-only context.
+        eclipseToolService = new eu.kalafatic.dstudio.eclipse.EclipseToolService();
+        if (harnessRegistry != null) {
+            harnessRegistry.findAdapter(
+                    eu.kalafatic.dstudio.harness.dcode.DCodeHarnessAdapter.HARNESS_ID)
+                    .ifPresent(adapter -> {
+                        if (adapter instanceof eu.kalafatic.dstudio.harness.dcode
+                                .DCodeHarnessAdapter dcode) {
+                            dcode.setPendingApprovalsSupplier(() -> eclipseToolService
+                                    .approvalService().pendingCount());
+                        }
+                    });
+        }
         // Unified multi-agent control platform: agent profiles, scope-based execution
         // configuration and immutable execution snapshots (schema V4).
         AgentProfileStore agentProfileStore = new SqliteAgentProfileStore(
@@ -367,6 +383,10 @@ public class DStudioLifecycleCoordinator {
     private void startServer(int port) {
         TeipExecutionManager teipManager = new TeipExecutionManager(harnessRegistry,
                 executionService, reviewService, configuration, agentProfileRegistry);
+        if (eclipseToolService != null) {
+            teipManager.setEclipseContextSupplier(() -> eclipseToolService.contextService()
+                    .compactSnapshot());
+        }
         TeipHttpHandler teipHandler = new TeipHttpHandler(teipManager,
                 configuration.teipDevMode());
         DStudioServer newServer = new DStudioServer(configuration.teipBindAddress(), port,
@@ -375,6 +395,7 @@ public class DStudioLifecycleCoordinator {
                 inferenceEngineFactory != null ? inferenceEngineFactory
                         : new DStudioInferenceEngineFactory(),
                 contextualActionRegistry, agentProfileRegistry, configurationService);
+        newServer.setEclipseService(eclipseToolService);
         newServer.start();
         server = newServer;
         System.out.println("[EVO-Studio] Server listening on " + configuration.teipBindAddress()

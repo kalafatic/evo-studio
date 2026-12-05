@@ -1,0 +1,925 @@
+Picked up JAVA_TOOL_OPTIONS: -Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=0 -Djdk.xml.entityReplacementLimit=0
+[INFO] Scanning for projects...
+[INFO] Tycho Version:  5.0.4 (c4349ee27dfde2817dfc7121b5f84bfb9eeb0195)
+[INFO] Tycho Mode:     project
+[INFO] Tycho Builder:  maven
+[INFO] Build Threads:  1
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] EVO-Studio - Parent                                                [pom]
+[INFO] EVO-Studio - Target Platform                 [eclipse-target-definition]
+[INFO] EVO-Studio - Core                                       [eclipse-plugin]
+[INFO] EVO-Studio - Infrastructure                             [eclipse-plugin]
+[INFO] EVO-Studio - Eclipse Context Integration                [eclipse-plugin]
+[INFO] org.slf4j.nop                                           [eclipse-plugin]
+[INFO] EVO-Studio - Harness Adapters                           [eclipse-plugin]
+[INFO] EVO-Studio - TEIP Provider                              [eclipse-plugin]
+[INFO] EVO-Studio - Application                                [eclipse-plugin]
+[INFO] EVO-Studio - Inference Presentation                     [eclipse-plugin]
+[INFO] EVO-Studio - UI                                         [eclipse-plugin]
+[INFO] EVO-Studio - Feature                                   [eclipse-feature]
+[INFO] EVO-Studio - Product Repository                     [eclipse-repository]
+[INFO] EVO-Studio - Tests                                 [eclipse-test-plugin]
+[INFO] 
+[INFO] ----------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.parent >----------
+[INFO] Building EVO-Studio - Parent 2.6.11-SNAPSHOT                      [1/14]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.parent ---
+[INFO] 
+[INFO] ----------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.target >----------
+[INFO] Building EVO-Studio - Target Platform 2.6.11-SNAPSHOT             [2/14]
+[INFO]   from targetplatform/eu.kalafatic.dstudio.target/pom.xml
+[INFO] ---------------------[ eclipse-target-definition ]----------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.target ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-target-definition (default-package-target-definition) @ eu.kalafatic.dstudio.target ---
+[INFO] 
+[INFO] -----------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.core >-----------
+[INFO] Building EVO-Studio - Core 2.6.11-SNAPSHOT                        [3/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.core/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] Resolving target definition file:/home/petr/git/evo-studio-221126/targetplatform/eu.kalafatic.dstudio.target/eu.kalafatic.dstudio.target.target for environments=[linux/gtk/x86_64], include source mode=honor, referenced repository mode =include, execution environment=StandardEEResolutionHints [executionEnvironment=OSGi profile 'JavaSE-25' { source level: 25, target level: 25}] with Tycho Provisioning Agent (extension>org.eclipse.tycho:tycho-maven-plugin:5.0.4)
+[INFO] ### Using TychoRepositoryTransport for remote P2 access ###
+[INFO]     Cache location:         /home/petr/.m2/repository/.cache/tycho
+[INFO]     Transport mode:         offline
+[INFO]     Http Transport type:    Java11Client
+[INFO]     Update mode:            cache first
+[INFO]     Minimum cache duration: 60 minutes
+[INFO]       (you can configure this with -Dtycho.p2.transport.min-cache-minutes=<desired minimum cache duration>)
+[INFO] Reading slf4j.nop-2.0.18.jar
+[INFO] Reading slf4j.api-2.0.17.jar
+[WARNING] p2 repository with URL https://download.eclipse.org/releases/2025-12 is associated with multiple IDs; was '', now is 'eclipse-release'
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.core ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.core/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.core ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.core ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.core ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.core ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.core ---
+[INFO] Resolving class path of EVO-Studio - Core
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.core ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.core/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.core ---
+[INFO] Compiling 79 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.core/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.core ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.core ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.core ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.core/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.core ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.core ---
+[INFO] All system scoped dependencies were mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.core ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.core/target/eu.kalafatic.dstudio.core-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.core ---
+[INFO] 
+[INFO] ------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.infrastructure >------
+[INFO] Building EVO-Studio - Infrastructure 2.6.11-SNAPSHOT              [4/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.infrastructure/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.infrastructure/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] Resolving class path of EVO-Studio - Infrastructure
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.infrastructure/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] Compiling 16 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.infrastructure/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.infrastructure/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 8 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.infrastructure/target/eu.kalafatic.dstudio.infrastructure-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.infrastructure ---
+[INFO] 
+[INFO] ---------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.eclipse >----------
+[INFO] Building EVO-Studio - Eclipse Context Integration 2.6.11-SNAPSHOT [5/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.eclipse/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[WARNING] The following locally built units have been used to resolve project dependencies:
+[WARNING]   eu.kalafatic.evolution.servers/2.6.11.202612031843
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.eclipse/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] Resolving class path of EVO-Studio - Eclipse Context Integration
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.eclipse/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] Compiling 9 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.eclipse/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.eclipse/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 108 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.eclipse/target/eu.kalafatic.dstudio.eclipse-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.eclipse ---
+[INFO] 
+[INFO] -----------------< eu.kalafatic.dstudio:org.slf4j.nop >-----------------
+[INFO] Building org.slf4j.nop 2.6.11-SNAPSHOT                            [6/14]
+[INFO]   from plugins/org.slf4j.nop/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ org.slf4j.nop ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/org.slf4j.nop/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ org.slf4j.nop ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ org.slf4j.nop ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ org.slf4j.nop ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ org.slf4j.nop ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ org.slf4j.nop ---
+[INFO] Resolving class path of org.slf4j.nop
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ org.slf4j.nop ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/org.slf4j.nop/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ org.slf4j.nop ---
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ org.slf4j.nop ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ org.slf4j.nop ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ org.slf4j.nop ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/org.slf4j.nop/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ org.slf4j.nop ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ org.slf4j.nop ---
+[INFO] 4 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ org.slf4j.nop ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/org.slf4j.nop/target/org.slf4j.nop-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ org.slf4j.nop ---
+[INFO] 
+[INFO] ---------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.harness >----------
+[INFO] Building EVO-Studio - Harness Adapters 2.6.11-SNAPSHOT            [7/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.harness/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.harness ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.harness/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.harness ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.harness ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.harness ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.harness ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.harness ---
+[INFO] Resolving class path of EVO-Studio - Harness Adapters
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.harness ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.harness/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.harness ---
+[INFO] Compiling 9 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.harness/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.harness ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.harness ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.harness ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.harness/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.harness ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.harness ---
+[INFO] 8 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.harness ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.harness/target/eu.kalafatic.dstudio.harness-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.harness ---
+[INFO] 
+[INFO] -----------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.teip >-----------
+[INFO] Building EVO-Studio - TEIP Provider 2.6.11-SNAPSHOT               [8/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.teip/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.teip ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.teip/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.teip ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.teip ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.teip ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.teip ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.teip ---
+[INFO] Resolving class path of EVO-Studio - TEIP Provider
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.teip ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.teip/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.teip ---
+[INFO] Compiling 19 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.teip/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.teip ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.teip ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.teip ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.teip/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.teip ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.teip ---
+[INFO] 105 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.teip ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.teip/target/eu.kalafatic.dstudio.teip-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.teip ---
+[INFO] 
+[INFO] -------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.application >--------
+[INFO] Building EVO-Studio - Application 2.6.11-SNAPSHOT                 [9/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.application/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.application ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.application/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.application ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.application ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.application ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.application ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.application ---
+[INFO] Resolving class path of EVO-Studio - Application
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.application ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.application/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.application ---
+[INFO] Compiling 17 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.application/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.application ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.application ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.application ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.application/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.application ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.application ---
+[INFO] 105 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.application ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.application/target/eu.kalafatic.dstudio.application-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.application ---
+[INFO] 
+[INFO] -------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.ui.inference >-------
+[INFO] Building EVO-Studio - Inference Presentation 2.6.11-SNAPSHOT     [10/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.ui.inference/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui.inference/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] Resolving class path of EVO-Studio - Inference Presentation
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui.inference/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] Compiling 20 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui.inference/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui.inference/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 7 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui.inference/target/eu.kalafatic.dstudio.ui.inference-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.ui.inference ---
+[INFO] 
+[INFO] ------------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.ui >------------
+[INFO] Building EVO-Studio - UI 2.6.11-SNAPSHOT                         [11/14]
+[INFO]   from plugins/eu.kalafatic.dstudio.ui/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.ui ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.ui ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.ui ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.ui ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.ui ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.ui ---
+[INFO] Resolving class path of EVO-Studio - UI
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.ui ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.ui ---
+[INFO] Compiling 43 source files to /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ eu.kalafatic.dstudio.ui ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.ui ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.ui ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ eu.kalafatic.dstudio.ui ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.ui ---
+[INFO] 110 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.ui ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/plugins/eu.kalafatic.dstudio.ui/target/eu.kalafatic.dstudio.ui-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.ui ---
+[INFO] 
+[INFO] ---------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.feature >----------
+[INFO] Building EVO-Studio - Feature 2.6.11-SNAPSHOT                    [12/14]
+[INFO]   from features/eu.kalafatic.dstudio.feature/pom.xml
+[INFO] --------------------------[ eclipse-feature ]---------------------------
+[INFO] Resolving dependencies of MavenProject: eu.kalafatic.dstudio:eu.kalafatic.dstudio.feature:2.6.11-SNAPSHOT @ /home/petr/git/evo-studio-221126/features/eu.kalafatic.dstudio.feature/pom.xml
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.feature ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/features/eu.kalafatic.dstudio.feature/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier-aggregator (default-build-qualifier-aggregator) @ eu.kalafatic.dstudio.feature ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.feature ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.feature ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.feature ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.feature ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/features/eu.kalafatic.dstudio.feature/src/main/resources
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.feature ---
+[INFO] 111 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-feature (default-package-feature) @ eu.kalafatic.dstudio.feature ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/features/eu.kalafatic.dstudio.feature/target/eu.kalafatic.dstudio.feature-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.feature ---
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:feature-p2-metadata (default-feature-p2-metadata) @ eu.kalafatic.dstudio.feature ---
+[INFO] 
+[INFO] ---------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.product >----------
+[INFO] Building EVO-Studio - Product Repository 2.6.11-SNAPSHOT         [13/14]
+[INFO]   from product/eu.kalafatic.dstudio.product/pom.xml
+[INFO] -------------------------[ eclipse-repository ]-------------------------
+[INFO] Resolving dependencies of MavenProject: eu.kalafatic.dstudio:eu.kalafatic.dstudio.product:2.6.11-SNAPSHOT @ /home/petr/git/evo-studio-221126/product/eu.kalafatic.dstudio.product/pom.xml
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.product ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/product/eu.kalafatic.dstudio.product/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier-aggregator (default-build-qualifier-aggregator) @ eu.kalafatic.dstudio.product ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean-1) @ eu.kalafatic.dstudio.product ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.product ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.product ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/product/eu.kalafatic.dstudio.product/src/main/resources
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-osgi-ee (default-publish-osgi-ee) @ eu.kalafatic.dstudio.product ---
+[INFO] Published profile IUs: [a.jre.javase 25.0.0]
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-products (default-publish-products) @ eu.kalafatic.dstudio.product ---
+[INFO] publishing result:
+   The bundles specified in the product definition are ignored; verify the value of the 'type' or 'useFeatures' attribute.
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-categories (default-publish-categories) @ eu.kalafatic.dstudio.product ---
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:attach-artifacts (default-attach-artifacts) @ eu.kalafatic.dstudio.product ---
+[INFO] 
+[INFO] --- tycho-p2-repository:5.0.4:assemble-repository (default-assemble-repository) @ eu.kalafatic.dstudio.product ---
+[INFO] 
+[INFO] --- tycho-p2-repository:5.0.4:archive-repository (default-archive-repository) @ eu.kalafatic.dstudio.product ---
+[INFO] Building zip: /home/petr/git/evo-studio-221126/product/eu.kalafatic.dstudio.product/target/eu.kalafatic.dstudio.product-2.6.11-SNAPSHOT.zip
+[INFO] 
+[INFO] --- tycho-p2-director:5.0.4:materialize-products (materialize-products) @ eu.kalafatic.dstudio.product ---
+[INFO] Installing product eu.kalafatic.dstudio.product.id for environment linux/gtk/x86_64 to /home/petr/git/evo-studio-221126/product/eu.kalafatic.dstudio.product/target/products/eu.kalafatic.dstudio.product.id/linux/gtk/x86_64 using {org.eclipse.update.install.features=true}
+[INFO] [materialize-products - eu.kalafatic.dstudio.product.id - linux/gtk/x86_64] Installing eu.kalafatic.dstudio.product.id 2.6.11.202612031949.
+[INFO] [materialize-products - eu.kalafatic.dstudio.product.id - linux/gtk/x86_64] Operation completed in 2722 ms.
+[INFO] 
+[INFO] --- tycho-p2-director:5.0.4:archive-products (materialize-products) @ eu.kalafatic.dstudio.product ---
+[INFO] Building tar: /home/petr/git/evo-studio-221126/product/eu.kalafatic.dstudio.product/target/products/eu.kalafatic.dstudio.product.id-linux.gtk.x86_64.tar.gz
+[INFO] 
+[INFO] ----------< eu.kalafatic.dstudio:eu.kalafatic.dstudio.tests >-----------
+[INFO] Building EVO-Studio - Tests 2.6.11-SNAPSHOT                      [14/14]
+[INFO]   from tests/eu.kalafatic.dstudio.tests/pom.xml
+[INFO] ------------------------[ eclipse-test-plugin ]-------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ eu.kalafatic.dstudio.tests ---
+[INFO] Deleting /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ eu.kalafatic.dstudio.tests ---
+[INFO] The project's OSGi version is 2.6.11.202612031949
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ eu.kalafatic.dstudio.tests ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ eu.kalafatic.dstudio.tests ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ eu.kalafatic.dstudio.tests ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ eu.kalafatic.dstudio.tests ---
+[INFO] Resolving class path of EVO-Studio - Tests
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eu.kalafatic.dstudio.tests ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ eu.kalafatic.dstudio.tests ---
+[INFO] Compiling 46 source files to /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ eu.kalafatic.dstudio.tests ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eu.kalafatic.dstudio.tests ---
+[INFO] skip non existing resourceDirectory /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/src/test/resources
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ eu.kalafatic.dstudio.tests ---
+[INFO] 112 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ eu.kalafatic.dstudio.tests ---
+[INFO] Building jar: /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target/eu.kalafatic.dstudio.tests-2.6.11-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ eu.kalafatic.dstudio.tests ---
+[INFO] 
+[INFO] --- tycho-surefire:5.0.4:test (default-test) @ eu.kalafatic.dstudio.tests ---
+[INFO] Selected test framework junit (5.0.0) with provider junit5 [5.0.0,6.0.0)
+[INFO] Executing test runtime with timeout (seconds): 0, logs, if any, will be placed at: /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target/work/data/.metadata/.log
+[INFO] Command line: /usr/lib/jvm/java-25-openjdk-amd64/bin/java -Dosgi.noShutdown=false -Dosgi.os=linux -Dosgi.ws=gtk -Dosgi.arch=x86_64 -Dosgi.clean=true -jar /home/petr/.m2/repository/p2/osgi/bundle/org.eclipse.equinox.launcher/1.7.100.v20251111-0406/org.eclipse.equinox.launcher-1.7.100.v20251111-0406.jar -data /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target/work/data -install /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target/work -configuration /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target/work/configuration -application org.eclipse.tycho.surefire.osgibooter.headlesstest -testproperties /home/petr/git/evo-studio-221126/tests/eu.kalafatic.dstudio.tests/target/surefire.properties -Dosgi.clean=true
+Picked up JAVA_TOOL_OPTIONS: -Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=0 -Djdk.xml.entityReplacementLimit=0
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Running eu.kalafatic.dstudio.tests.ProjectServiceTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.505 s -- in eu.kalafatic.dstudio.tests.ProjectServiceTest
+eu.kalafatic.dstudio.tests.ProjectServiceTest.openProjectCreatesPersistedProject -- Time elapsed: 0.334 s
+eu.kalafatic.dstudio.tests.ProjectServiceTest.openingSameRootReturnsExistingProject -- Time elapsed: 0.031 s
+eu.kalafatic.dstudio.tests.ProjectServiceTest.closeProjectRemovesIt -- Time elapsed: 0.032 s
+eu.kalafatic.dstudio.tests.ProjectServiceTest.nonDirectoryRootRejected -- Time elapsed: 0.070 s
+Running eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.913 s -- in eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.disabledHarnessRejected -- Time elapsed: 0.035 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.cancelWhileRunningCancelsTask -- Time elapsed: 0.242 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.successfulExecutionCompletesWithReviewAndEvents -- Time elapsed: 0.092 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.eventBusReceivesPublishedEvents -- Time elapsed: 0.093 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.timeoutProducesTimedOutStatus -- Time elapsed: 1.054 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.invalidHarnessRejected -- Time elapsed: 0.034 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.reconcileAfterRestartFailsOpenExecutions -- Time elapsed: 0.034 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.harnessFailureProducesFailedStatus -- Time elapsed: 0.091 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.concurrentSubmissionsAreIsolated -- Time elapsed: 0.098 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.idempotencyKeyReturnsSameTask -- Time elapsed: 0.090 s
+eu.kalafatic.dstudio.tests.DefaultExecutionServiceTest.missingInstructionRejected -- Time elapsed: 0.032 s
+Running eu.kalafatic.dstudio.tests.EnrLiveInferenceTest
+[EnrLiveInferenceTest] live models: 8 -> [evo, evo-F16, evo-Q4_0, evo-Q4_1, evo-Q5_0]
+[EnrLiveInferenceTest] live chat: model=tiny-evo finishReason=stop engine=enr-native content='token_4token_5token_12 token_9token_8token_4token_8token_9token_4'
+[EnrLiveInferenceTest] live stream: model=tiny-evo chunks='token_4token_14'
+[EnrLiveInferenceTest] live runtime: processors=64 load=64.0 heapMb=838/30688 gpu=true engines=[enr-native]
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.332 s -- in eu.kalafatic.dstudio.tests.EnrLiveInferenceTest
+eu.kalafatic.dstudio.tests.EnrLiveInferenceTest.liveEnrModelDiscovery -- Time elapsed: 0.185 s
+eu.kalafatic.dstudio.tests.EnrLiveInferenceTest.liveEnrBlockingChat -- Time elapsed: 0.022 s
+eu.kalafatic.dstudio.tests.EnrLiveInferenceTest.liveEnrStreamingChatDeliversChunksAndDone -- Time elapsed: 0.081 s
+eu.kalafatic.dstudio.tests.EnrLiveInferenceTest.liveEnrConnectionAndRuntimeStatus -- Time elapsed: 0.036 s
+Running eu.kalafatic.dstudio.tests.TeipOpenCodeEndToEndTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.229 s -- in eu.kalafatic.dstudio.tests.TeipOpenCodeEndToEndTest
+eu.kalafatic.dstudio.tests.TeipOpenCodeEndToEndTest.externalClientDrivesRealOpenCodeThroughTeip -- Time elapsed: 0.228 s
+Running eu.kalafatic.dstudio.tests.SecretCodecTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.164 s -- in eu.kalafatic.dstudio.tests.SecretCodecTest
+eu.kalafatic.dstudio.tests.SecretCodecTest.mapRoundTripEncryptsOnlySensitiveValues -- Time elapsed: 0.043 s
+eu.kalafatic.dstudio.tests.SecretCodecTest.roundTripWithKeyFile -- Time elapsed: 0.016 s
+eu.kalafatic.dstudio.tests.SecretCodecTest.sensitiveKeyDetection -- Time elapsed: 0.005 s
+eu.kalafatic.dstudio.tests.SecretCodecTest.ivIsUniquePerEncryption -- Time elapsed: 0.005 s
+eu.kalafatic.dstudio.tests.SecretCodecTest.keyIsStableAcrossInstances -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.SecretCodecTest.wrongKeyFailsLoudly -- Time elapsed: 0.017 s
+eu.kalafatic.dstudio.tests.SecretCodecTest.harnessConfigIsEncryptedAtRestInDatabase -- Time elapsed: 0.046 s
+Running eu.kalafatic.dstudio.tests.HarnessContextActionsTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in eu.kalafatic.dstudio.tests.HarnessContextActionsTest
+eu.kalafatic.dstudio.tests.HarnessContextActionsTest.scanTestsEveryHarnessAndUpdatesStatuses -- Time elapsed: 0.043 s
+eu.kalafatic.dstudio.tests.HarnessContextActionsTest.removeDisabledForDefaultHarnessAndExecutesForOther -- Time elapsed: 0.050 s
+eu.kalafatic.dstudio.tests.HarnessContextActionsTest.testConnectionUsesRealRegistryTest -- Time elapsed: 0.021 s
+eu.kalafatic.dstudio.tests.HarnessContextActionsTest.lifecycleActionsDisabledWhenHarnessLacksCapabilities -- Time elapsed: 0.022 s
+eu.kalafatic.dstudio.tests.HarnessContextActionsTest.setDefaultEnabledOnlyForNonDefaultHarnessAndExecutesRealChange -- Time elapsed: 0.033 s
+Running eu.kalafatic.dstudio.tests.EventStreamTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.314 s -- in eu.kalafatic.dstudio.tests.EventStreamTest
+eu.kalafatic.dstudio.tests.EventStreamTest.capacityEvictsOldestEntries -- Time elapsed: 0.005 s
+eu.kalafatic.dstudio.tests.EventStreamTest.awaitNextBlocksUntilEventArrives -- Time elapsed: 0.152 s
+eu.kalafatic.dstudio.tests.EventStreamTest.awaitNextTimesOutAtCurrentSequence -- Time elapsed: 0.151 s
+eu.kalafatic.dstudio.tests.EventStreamTest.recordsInOrderWithReplay -- Time elapsed: 0.001 s
+Running eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.417 s -- in eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest
+eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest.anthropicMissingKeyReportsHonestly -- Time elapsed: 0.050 s
+eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest.openAiModelListingAndBlockingChat -- Time elapsed: 0.014 s
+eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest.openAiCancellationAbortsStream -- Time elapsed: 0.318 s
+eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest.anthropicModelListingChatAndSystemHandling -- Time elapsed: 0.016 s
+eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest.openAiStreamingWithCancellationAndDone -- Time elapsed: 0.007 s
+eu.kalafatic.dstudio.tests.OpenAiAnthropicAdapterWireTest.anthropicStreamingDeltasAndStop -- Time elapsed: 0.006 s
+Running eu.kalafatic.dstudio.tests.StructuredInferenceSessionTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in eu.kalafatic.dstudio.tests.StructuredInferenceSessionTest
+eu.kalafatic.dstudio.tests.StructuredInferenceSessionTest.structuredTurnReachesEngineAndPersistsAssociations -- Time elapsed: 0.041 s
+eu.kalafatic.dstudio.tests.StructuredInferenceSessionTest.plainMessageStillHasEmptyMetadata -- Time elapsed: 0.033 s
+eu.kalafatic.dstudio.tests.StructuredInferenceSessionTest.harnessJsonForwardsTextQuotesAndCommentsWithoutStudioAttachmentIds -- Time elapsed: 0.026 s
+Running eu.kalafatic.dstudio.tests.EngineInstanceApiTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in eu.kalafatic.dstudio.tests.EngineInstanceApiTest
+eu.kalafatic.dstudio.tests.EngineInstanceApiTest.factoryCreatesOpenAiCompatibleInstances -- Time elapsed: 0.030 s
+eu.kalafatic.dstudio.tests.EngineInstanceApiTest.createConfigureListAndRemoveInstance -- Time elapsed: 0.069 s
+Running eu.kalafatic.dstudio.tests.PortConflictHandlingTest
+[EVO-Studio] Server listening on 127.0.0.1:0
+[EVO-Studio] Server listening on 127.0.0.1:37912
+EVO-Studio: corrected persisted ports to the 58xxx family (TEIP 58080, diagnostics 58180)
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.490 s -- in eu.kalafatic.dstudio.tests.PortConflictHandlingTest
+eu.kalafatic.dstudio.tests.PortConflictHandlingTest.restartServerOnPortPersistsAndServes -- Time elapsed: 0.476 s
+eu.kalafatic.dstudio.tests.PortConflictHandlingTest.familyConventionPortsArePreserved -- Time elapsed: 0.003 s
+eu.kalafatic.dstudio.tests.PortConflictHandlingTest.portProbeFindsFreePortAndSkipsOccupied -- Time elapsed: 0.002 s
+eu.kalafatic.dstudio.tests.PortConflictHandlingTest.occupiedPortThrowsTypedConflict -- Time elapsed: 0.002 s
+eu.kalafatic.dstudio.tests.PortConflictHandlingTest.legacyPersistedPortsMigrateToNewFamily -- Time elapsed: 0.003 s
+eu.kalafatic.dstudio.tests.PortConflictHandlingTest.familyPortConventions -- Time elapsed: 0.001 s
+Running eu.kalafatic.dstudio.tests.ContextualActionFrameworkTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in eu.kalafatic.dstudio.tests.ContextualActionFrameworkTest
+eu.kalafatic.dstudio.tests.ContextualActionFrameworkTest.handlerFailureMapsToExecutionFailedCode -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.ContextualActionFrameworkTest.executeUsesSurfaceSpecificHandlerWithWildcardFallback -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.ContextualActionFrameworkTest.executionResultCarriesStableErrorCodes -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.ContextualActionFrameworkTest.executeRejectsDisabledActionsAndMissingHandlers -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.ContextualActionFrameworkTest.resolveOrdersByGroupAndDeduplicatesProviders -- Time elapsed: 0 s
+Running eu.kalafatic.dstudio.tests.InferenceHttpApiTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.338 s -- in eu.kalafatic.dstudio.tests.InferenceHttpApiTest
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.unknownEngineIsNotFound -- Time elapsed: 0.041 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.modelsWithoutEngineParamUsesDefaultEngine -- Time elapsed: 0.030 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.modelLoadUnload -- Time elapsed: 0.045 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.enginesListedWithDefault -- Time elapsed: 0.030 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.modelDiscovery -- Time elapsed: 0.033 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.chatWithoutEngineParamUsesDefaultEngine -- Time elapsed: 0.035 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.runtimeStatus -- Time elapsed: 0.045 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.chatThroughHeadlessApi -- Time elapsed: 0.037 s
+eu.kalafatic.dstudio.tests.InferenceHttpApiTest.unknownRouteIsNotFound -- Time elapsed: 0.031 s
+Running eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.699 s -- in eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.missingWorkspaceRejected -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.waitingForApprovalIsReportedAsPendingNotCompleted -- Time elapsed: 0.030 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.forwardsStructuredInputToDCodeHarness -- Time elapsed: 0.026 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.injectsEclipseContextIntoHarnessPrompt -- Time elapsed: 0.013 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.connectionTestAgainstStub -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.waitingForApprovalIsCompletedWithPendingReview -- Time elapsed: 0.024 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.executeCompletesWithFilesDiffAndEvents -- Time elapsed: 0.022 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.failurePropagates -- Time elapsed: 0.016 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.retriesTransientRepositoryRegistrationFailure -- Time elapsed: 0.483 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.identityAndCapabilities -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.cancellationSendsCancelRequest -- Time elapsed: 4.028 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.configurationMasksToken -- Time elapsed: 0.006 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.connectionTestFailsWhenUnreachable -- Time elapsed: 0.007 s
+eu.kalafatic.dstudio.tests.DCodeHarnessAdapterTest.mapsEvoStudioProviderIdToDCodeRuntime -- Time elapsed: 0.020 s
+Running eu.kalafatic.dstudio.tests.EvoMcpClientLiveIntegrationTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in eu.kalafatic.dstudio.tests.EvoMcpClientLiveIntegrationTest
+eu.kalafatic.dstudio.tests.EvoMcpClientLiveIntegrationTest.invalidTokenDegradesGracefully -- Time elapsed: 0.025 s
+eu.kalafatic.dstudio.tests.EvoMcpClientLiveIntegrationTest.liveContextGetReturnsPackage -- Time elapsed: 0.013 s
+eu.kalafatic.dstudio.tests.EvoMcpClientLiveIntegrationTest.liveMemoryStoreAndSessionCreate -- Time elapsed: 0.010 s
+Running eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrUnreachableReportsUnavailable -- Time elapsed: 0.007 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrChat -- Time elapsed: 0.006 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrStreamingCancellationAbortsPromptly -- Time elapsed: 0.111 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrIdentityAndConnection -- Time elapsed: 0.012 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.ollamaUnreachableReportsUnavailable -- Time elapsed: 0.006 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.ollamaStubChat -- Time elapsed: 0.009 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrModelLifecycleAndRuntime -- Time elapsed: 0.009 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrLegacyHealthFallbackStillConnects -- Time elapsed: 0.010 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.ollamaIdentityAndDefaults -- Time elapsed: 0.002 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrModelDiscovery -- Time elapsed: 0.003 s
+eu.kalafatic.dstudio.tests.InferenceEngineAdapterWireTest.enrStreamingChatWire -- Time elapsed: 0.006 s
+Running eu.kalafatic.dstudio.tests.WebIdeWorkspaceApiTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in eu.kalafatic.dstudio.tests.WebIdeWorkspaceApiTest
+eu.kalafatic.dstudio.tests.WebIdeWorkspaceApiTest.webAssetsAreServed -- Time elapsed: 0.078 s
+eu.kalafatic.dstudio.tests.WebIdeWorkspaceApiTest.openBrowseReadAndSaveFiles -- Time elapsed: 0.078 s
+eu.kalafatic.dstudio.tests.WebIdeWorkspaceApiTest.workspaceApiStaysOpenOnLoopbackWhenTokenConfigured -- Time elapsed: 0.029 s
+Running eu.kalafatic.dstudio.tests.DStudioCliTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in eu.kalafatic.dstudio.tests.DStudioCliTest
+eu.kalafatic.dstudio.tests.DStudioCliTest.helpCliTopicPrintsCliOverview -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.mandatoryFamilyVocabularyIsRegistered -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.exitAndStopTerminateTheSession -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.regularCommandsKeepTheSessionRunning -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.helpListsEveryCommandFromTheDispatchTable -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.unknownCommandSuggestsNearestMatchAndPrintsSummaryLine -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.unknownTopicSuggestsNearestMatch -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.helpTopicPrintsDetailedHelp -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.unknownCommandSuggestsByPrefix -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.slashIsOptional -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.commandTableIsConsistent -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.startAndRestartReportUnavailableWithoutCoordinator -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.blankLinesAreIgnored -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.DStudioCliTest.dispatchIsCaseInsensitive -- Time elapsed: 0.001 s
+Running eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest
+eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest.containmentConstraintsAppendedToPrompt -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest.missingWorkspaceRejected -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest.connectionTestWithInvalidBinaryFails -- Time elapsed: 0.005 s
+eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest.normalizeModelPrefixesBareIds -- Time elapsed: 0.002 s
+eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest.identityAndCapabilities -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest.configurationUpdateRoundTrip -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.OpenCodeHarnessAdapterTest.connectionTestAgainstInstalledBinary -- Time elapsed: 0.006 s
+Running eu.kalafatic.dstudio.tests.SqliteStoresTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.232 s -- in eu.kalafatic.dstudio.tests.SqliteStoresTest
+eu.kalafatic.dstudio.tests.SqliteStoresTest.migrationsAreIdempotent -- Time elapsed: 0.025 s
+eu.kalafatic.dstudio.tests.SqliteStoresTest.executionRoundTripPreservesStatus -- Time elapsed: 0.026 s
+eu.kalafatic.dstudio.tests.SqliteStoresTest.harnessDescriptorRoundTrip -- Time elapsed: 0.039 s
+eu.kalafatic.dstudio.tests.SqliteStoresTest.migrationV4RecoversFromCrashBetweenDdlAndVersionInsert -- Time elapsed: 0.037 s
+eu.kalafatic.dstudio.tests.SqliteStoresTest.openExecutionsListing -- Time elapsed: 0.025 s
+eu.kalafatic.dstudio.tests.SqliteStoresTest.eventsSequenceAndCursor -- Time elapsed: 0.020 s
+eu.kalafatic.dstudio.tests.SqliteStoresTest.idempotencyPersistsAcrossStoreInstances -- Time elapsed: 0.025 s
+eu.kalafatic.dstudio.tests.SqliteStoresTest.reviewRoundTripWithDecisions -- Time elapsed: 0.029 s
+Running eu.kalafatic.dstudio.tests.AiderLiveExecutionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.57 s -- in eu.kalafatic.dstudio.tests.AiderLiveExecutionTest
+eu.kalafatic.dstudio.tests.AiderLiveExecutionTest.realAiderExecutionCreatesMarkerAndFiltersArtifacts -- Time elapsed: 18.57 s
+Running eu.kalafatic.dstudio.tests.TeipApiEndpointTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.822 s -- in eu.kalafatic.dstudio.tests.TeipApiEndpointTest
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.cancelIsIdempotentAndUnknownIs404 -- Time elapsed: 0.411 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.loopbackStaysOpenWhenTokenConfigured -- Time elapsed: 0.040 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.versionMismatchRejected -- Time elapsed: 0.029 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.wrongMethodRejected -- Time elapsed: 0.035 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.missingWorkingDirectoryRejected -- Time elapsed: 0.031 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.resultConflictWhileRunning -- Time elapsed: 0.090 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.deprecatedAliasesAccepted -- Time elapsed: 0.045 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.capabilitiesListHarnesses -- Time elapsed: 0.047 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.executionLifecycleOverHttp -- Time elapsed: 0.471 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.idempotentReplayReturns200WithSameExecution -- Time elapsed: 0.451 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.healthReportsUp -- Time elapsed: 0.042 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.missingInstructionRejected -- Time elapsed: 0.036 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.unknownHarnessRejectedWith422 -- Time elapsed: 0.040 s
+eu.kalafatic.dstudio.tests.TeipApiEndpointTest.unknownPathIs404 -- Time elapsed: 0.044 s
+Running eu.kalafatic.dstudio.tests.JGitWorkspaceDiffServiceTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in eu.kalafatic.dstudio.tests.JGitWorkspaceDiffServiceTest
+eu.kalafatic.dstudio.tests.JGitWorkspaceDiffServiceTest.nonGitDirectoryIsNotARepository -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.JGitWorkspaceDiffServiceTest.modifiedFileIsCollectedAfterSnapshot -- Time elapsed: 0.031 s
+eu.kalafatic.dstudio.tests.JGitWorkspaceDiffServiceTest.newUntrackedFileIsCollectedWithSyntheticDiff -- Time elapsed: 0.027 s
+eu.kalafatic.dstudio.tests.JGitWorkspaceDiffServiceTest.preExistingDirtyFilesAreNotReportedAsNew -- Time elapsed: 0.023 s
+Running eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 s -- in eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest
+eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest.enablementAndConnectionStatus -- Time elapsed: 0.031 s
+eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest.selectionPersistsAcrossRegistryInstances -- Time elapsed: 0.038 s
+eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest.unknownEngineRejected -- Time elapsed: 0.020 s
+eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest.registrationAndSelection -- Time elapsed: 0.023 s
+eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest.configurationPersists -- Time elapsed: 0.039 s
+eu.kalafatic.dstudio.tests.InferenceEngineRegistryTest.configurationUpdatePreservesUnspecifiedKeys -- Time elapsed: 0.028 s
+Running eu.kalafatic.dstudio.tests.ConfigurationServiceTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in eu.kalafatic.dstudio.tests.ConfigurationServiceTest
+eu.kalafatic.dstudio.tests.ConfigurationServiceTest.saveAndReloadRoundTrip -- Time elapsed: 0.002 s
+eu.kalafatic.dstudio.tests.ConfigurationServiceTest.invalidNumericValueFallsBackToDefault -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.ConfigurationServiceTest.systemPropertyOverridesFileValue -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.ConfigurationServiceTest.defaultsAreLoadedWhenNothingConfigured -- Time elapsed: 0.001 s
+Running eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.removeModel_delegated -- Time elapsed: 0.026 s
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.installed_delegatedToEnr -- Time elapsed: 0.015 s
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.upstreamProviderError_mappedToEnvelope -- Time elapsed: 0.014 s
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.jobs_delegatedWithProgress -- Time elapsed: 0.008 s
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.pull_missingModel_rejected -- Time elapsed: 0.005 s
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.providers_delegatedToEnr -- Time elapsed: 0.006 s
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.cancelJob_delegated -- Time elapsed: 0.010 s
+eu.kalafatic.dstudio.tests.ModelManagementHttpApiTest.pull_returnsSharedJob -- Time elapsed: 0.013 s
+Running eu.kalafatic.dstudio.tests.SseEventsApiTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.028 s -- in eu.kalafatic.dstudio.tests.SseEventsApiTest
+eu.kalafatic.dstudio.tests.SseEventsApiTest.liveEventsDeliveredWithSequenceIds -- Time elapsed: 1.013 s
+eu.kalafatic.dstudio.tests.SseEventsApiTest.loopbackSseStaysOpenWhenTokenConfigured -- Time elapsed: 1.005 s
+eu.kalafatic.dstudio.tests.SseEventsApiTest.reconnectWithCursorReplaysMissedEvents -- Time elapsed: 1.007 s
+Running eu.kalafatic.dstudio.tests.InferenceSessionApiTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.356 s -- in eu.kalafatic.dstudio.tests.InferenceSessionApiTest
+eu.kalafatic.dstudio.tests.InferenceSessionApiTest.streamRouteEmitsSseChunks -- Time elapsed: 0.096 s
+eu.kalafatic.dstudio.tests.InferenceSessionApiTest.blockingMessagePersistsConversation -- Time elapsed: 0.059 s
+eu.kalafatic.dstudio.tests.InferenceSessionApiTest.cancelIsIdempotentAndTerminal -- Time elapsed: 0.035 s
+eu.kalafatic.dstudio.tests.InferenceSessionApiTest.sessionCreateListAndHistory -- Time elapsed: 0.075 s
+eu.kalafatic.dstudio.tests.InferenceSessionApiTest.loopbackApiStaysOpenWhenTokenConfigured -- Time elapsed: 0.029 s
+eu.kalafatic.dstudio.tests.InferenceSessionApiTest.unknownEngineIs404 -- Time elapsed: 0.024 s
+eu.kalafatic.dstudio.tests.InferenceSessionApiTest.unknownSessionIs404 -- Time elapsed: 0.025 s
+Running eu.kalafatic.dstudio.tests.CrossClientStateTest
+[EVO-Studio] Server listening on 127.0.0.1:0
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.165 s -- in eu.kalafatic.dstudio.tests.CrossClientStateTest
+eu.kalafatic.dstudio.tests.CrossClientStateTest.webSubmittedTaskVisibleInRcpCoreAndDiagnostics -- Time elapsed: 3.164 s
+Running eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.902 s -- in eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.missingWorkspaceRejected -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.missingModelRejectedHonestly -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.ansiCodesStripped -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.connectionTestWithInvalidBinaryFails -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.modelNormalizationAndArtifactFilter -- Time elapsed: 0.002 s
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.identityAndCapabilities -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.configurationUpdateRoundTrip -- Time elapsed: 0.001 s
+eu.kalafatic.dstudio.tests.AiderHarnessAdapterTest.connectionTestAgainstInstalledBinary -- Time elapsed: 0.886 s
+Running eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest
+eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest.compatibilityChecksPreferredEnvironment -- Time elapsed: 0.030 s
+eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest.executionConfigurationInheritsWhenSpecificUnset -- Time elapsed: 0.023 s
+eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest.createRejectsDuplicateIdAndName -- Time elapsed: 0.024 s
+eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest.removeGlobalAndProjectOverrideRestoreDefaults -- Time elapsed: 0.030 s
+eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest.defaultSelectionPersistsAndDeleteClearsIt -- Time elapsed: 0.025 s
+eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest.executionConfigurationResolvesGlobalProjectTaskAndSnapshots -- Time elapsed: 0.022 s
+eu.kalafatic.dstudio.tests.AgentProfileAndExecutionConfigTest.createListPersistAndClone -- Time elapsed: 0.027 s
+Running eu.kalafatic.dstudio.tests.OpenAiCompatibleLiveTest
+[OpenAiCompatibleLiveTest] live chat: model=qwen3-coder-30b-32k:latest finish=stop content=OK durationMs=8975
+[OpenAiCompatibleLiveTest] models via /v1: 30
+[OpenAiCompatibleLiveTest] live streaming content=OK
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.254 s -- in eu.kalafatic.dstudio.tests.OpenAiCompatibleLiveTest
+eu.kalafatic.dstudio.tests.OpenAiCompatibleLiveTest.liveBlockingChatAgainstOllamaV1 -- Time elapsed: 9.021 s
+eu.kalafatic.dstudio.tests.OpenAiCompatibleLiveTest.liveModelListingAgainstOllamaV1 -- Time elapsed: 0.063 s
+eu.kalafatic.dstudio.tests.OpenAiCompatibleLiveTest.liveStreamingChatAgainstOllamaV1 -- Time elapsed: 0.167 s
+Running eu.kalafatic.dstudio.tests.ContextualHttpApiTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.179 s -- in eu.kalafatic.dstudio.tests.ContextualHttpApiTest
+eu.kalafatic.dstudio.tests.ContextualHttpApiTest.disabledActionIsRefusedWithStableErrorCode -- Time elapsed: 0.054 s
+eu.kalafatic.dstudio.tests.ContextualHttpApiTest.harnessActionsResolvedOverWeb -- Time elapsed: 0.033 s
+eu.kalafatic.dstudio.tests.ContextualHttpApiTest.providerScanAndDiscoverModelsWorkOverWeb -- Time elapsed: 0.055 s
+eu.kalafatic.dstudio.tests.ContextualHttpApiTest.setDefaultExecutionChangesDomainStateOverWeb -- Time elapsed: 0.034 s
+Running eu.kalafatic.dstudio.tests.LocalLoopbackAuthTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in eu.kalafatic.dstudio.tests.LocalLoopbackAuthTest
+eu.kalafatic.dstudio.tests.LocalLoopbackAuthTest.loopbackStaysOpenEvenWhenATokenIsConfigured -- Time elapsed: 0.034 s
+eu.kalafatic.dstudio.tests.LocalLoopbackAuthTest.loopbackApiWorksWithoutTokenOrDevMode -- Time elapsed: 0.009 s
+Running eu.kalafatic.dstudio.tests.OpenCodeLiveExecutionTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in eu.kalafatic.dstudio.tests.OpenCodeLiveExecutionTest
+eu.kalafatic.dstudio.tests.OpenCodeLiveExecutionTest.invalidModelFailsHonestly -- Time elapsed: 0.025 s
+eu.kalafatic.dstudio.tests.OpenCodeLiveExecutionTest.realOpenCodeExecutionCreatesMarkerInsideWorkspace -- Time elapsed: 0.064 s
+Running eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.237 s -- in eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.configurationPersistsAndIsAppliedOnRegister -- Time elapsed: 0.037 s
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.testConnectionUpdatesDescriptorStatus -- Time elapsed: 0.030 s
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.disabledAdapterIsNotSelected -- Time elapsed: 0.021 s
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.registerCreatesEnabledDescriptorAndPersists -- Time elapsed: 0.026 s
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.selectionPersistsAcrossRegistryInstances -- Time elapsed: 0.028 s
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.capabilityAggregationHonorsEnabledFlag -- Time elapsed: 0.031 s
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.unknownHarnessOperationsFail -- Time elapsed: 0.020 s
+eu.kalafatic.dstudio.tests.DefaultHarnessRegistryTest.configurationUpdatePreservesUnspecifiedKeys -- Time elapsed: 0.040 s
+Running eu.kalafatic.dstudio.tests.DStudioLifecycleCoordinatorTest
+[EVO-Studio] Server listening on 127.0.0.1:0
+[EVO-Studio] Server listening on 127.0.0.1:0
+[EVO-Studio] Server listening on 127.0.0.1:0
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.214 s -- in eu.kalafatic.dstudio.tests.DStudioLifecycleCoordinatorTest
+eu.kalafatic.dstudio.tests.DStudioLifecycleCoordinatorTest.headlessLifecycleStartsServerAndStopsCleanly -- Time elapsed: 0.039 s
+eu.kalafatic.dstudio.tests.DStudioLifecycleCoordinatorTest.desktopSubmittedTaskVisibleThroughTeipSurface -- Time elapsed: 0.133 s
+eu.kalafatic.dstudio.tests.DStudioLifecycleCoordinatorTest.stageAdvanceIsMonotonic -- Time elapsed: 0.040 s
+Running eu.kalafatic.dstudio.tests.OllamaLiveInferenceTest
+[OllamaLiveInferenceTest] live cancel: model=ollama:qwen3-coder-30b-32k:latest abortMs=68
+[OllamaLiveInferenceTest] live streaming: model=ollama:qwen3-coder-30b-32k:latest durationMs=343 content=OK
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.283 s -- in eu.kalafatic.dstudio.tests.OllamaLiveInferenceTest
+eu.kalafatic.dstudio.tests.OllamaLiveInferenceTest.liveCancellationAbortsRealOllamaStream -- Time elapsed: 0.784 s
+eu.kalafatic.dstudio.tests.OllamaLiveInferenceTest.liveStreamingSessionAgainstRealOllama -- Time elapsed: 0.495 s
+Running eu.kalafatic.dstudio.tests.FrontendDeliveryTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in eu.kalafatic.dstudio.tests.FrontendDeliveryTest
+eu.kalafatic.dstudio.tests.FrontendDeliveryTest.directoryBundleExposesTheSameLogicalWebPaths -- Time elapsed: 0.037 s
+eu.kalafatic.dstudio.tests.FrontendDeliveryTest.bundledWebAssetsMatchTheSourceTree -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.FrontendDeliveryTest.frontendBuildConstantIsConsistentEverywhere -- Time elapsed: 0.001 s
+Running eu.kalafatic.dstudio.tests.DCodeFamilyIntegrationTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in eu.kalafatic.dstudio.tests.DCodeFamilyIntegrationTest
+eu.kalafatic.dstudio.tests.DCodeFamilyIntegrationTest.dcodeAvailabilityIsReportedHonestly -- Time elapsed: 0.006 s
+eu.kalafatic.dstudio.tests.DCodeFamilyIntegrationTest.dstudioExecutesTaskThroughLiveDCode -- Time elapsed: 0.003 s
+Running eu.kalafatic.dstudio.tests.InferenceSessionManagementTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in eu.kalafatic.dstudio.tests.InferenceSessionManagementTest
+eu.kalafatic.dstudio.tests.InferenceSessionManagementTest.renameRejectsBlankTitle -- Time elapsed: 0.032 s
+eu.kalafatic.dstudio.tests.InferenceSessionManagementTest.deleteRemovesSessionAndMessages -- Time elapsed: 0.035 s
+eu.kalafatic.dstudio.tests.InferenceSessionManagementTest.createWithTitleAndRename -- Time elapsed: 0.031 s
+Running eu.kalafatic.dstudio.tests.ClaudeCodeHarnessAdapterTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in eu.kalafatic.dstudio.tests.ClaudeCodeHarnessAdapterTest
+eu.kalafatic.dstudio.tests.ClaudeCodeHarnessAdapterTest.missingWorkspaceRejectedWithoutCli -- Time elapsed: 0.002 s
+eu.kalafatic.dstudio.tests.ClaudeCodeHarnessAdapterTest.liveExecutionSkipsWithoutCli -- Time elapsed: 0.004 s
+eu.kalafatic.dstudio.tests.ClaudeCodeHarnessAdapterTest.identityAndCapabilities -- Time elapsed: 0 s
+eu.kalafatic.dstudio.tests.ClaudeCodeHarnessAdapterTest.configDefaultsAndUnknownBinaryReportsHonestly -- Time elapsed: 0.003 s
+Running eu.kalafatic.dstudio.tests.InferenceSessionServiceTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.569 s -- in eu.kalafatic.dstudio.tests.InferenceSessionServiceTest
+eu.kalafatic.dstudio.tests.InferenceSessionServiceTest.cancelDuringRunMarksSessionCancelled -- Time elapsed: 0.316 s
+eu.kalafatic.dstudio.tests.InferenceSessionServiceTest.unknownEngineAndSessionAreNotFound -- Time elapsed: 0.026 s
+eu.kalafatic.dstudio.tests.InferenceSessionServiceTest.disabledEngineIsRejected -- Time elapsed: 0.027 s
+eu.kalafatic.dstudio.tests.InferenceSessionServiceTest.cancelIdleSessionMarksCancelled -- Time elapsed: 0.022 s
+eu.kalafatic.dstudio.tests.InferenceSessionServiceTest.createSessionPinsEngineAndModel -- Time elapsed: 0.024 s
+eu.kalafatic.dstudio.tests.InferenceSessionServiceTest.engineFailureMarksSessionFailedAndNeverFallsBack -- Time elapsed: 0.060 s
+eu.kalafatic.dstudio.tests.InferenceSessionServiceTest.sendMessageBuildsFullHistory -- Time elapsed: 0.091 s
+
+Results:
+
+Tests run: 233, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] All tests passed
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for EVO-Studio - Parent 2.6.11-SNAPSHOT:
+[INFO] 
+[INFO] EVO-Studio - Parent ................................ SUCCESS [  0.063 s]
+[INFO] EVO-Studio - Target Platform ....................... SUCCESS [  0.005 s]
+[INFO] EVO-Studio - Core .................................. SUCCESS [  4.916 s]
+[INFO] EVO-Studio - Infrastructure ........................ SUCCESS [  1.601 s]
+[INFO] EVO-Studio - Eclipse Context Integration ........... SUCCESS [  1.265 s]
+[INFO] org.slf4j.nop ...................................... SUCCESS [  0.110 s]
+[INFO] EVO-Studio - Harness Adapters ...................... SUCCESS [  0.402 s]
+[INFO] EVO-Studio - TEIP Provider ......................... SUCCESS [  0.840 s]
+[INFO] EVO-Studio - Application ........................... SUCCESS [  0.899 s]
+[INFO] EVO-Studio - Inference Presentation ................ SUCCESS [  0.483 s]
+[INFO] EVO-Studio - UI .................................... SUCCESS [  1.166 s]
+[INFO] EVO-Studio - Feature ............................... SUCCESS [  0.285 s]
+[INFO] EVO-Studio - Product Repository .................... SUCCESS [ 16.858 s]
+[INFO] EVO-Studio - Tests ................................. SUCCESS [ 55.908 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:30 min
+[INFO] Finished at: 2026-12-03T20:50:54+01:00
+[INFO] ------------------------------------------------------------------------
+EXIT=0

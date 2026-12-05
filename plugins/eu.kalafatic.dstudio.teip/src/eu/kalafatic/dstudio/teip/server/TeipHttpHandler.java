@@ -181,6 +181,7 @@ public class TeipHttpHandler implements HttpHandler {
         return switch (task.getStatus()) {
             case QUEUED -> "QUEUED";
             case RUNNING -> "RUNNING";
+            case WAITING_FOR_APPROVAL -> "WAITING_FOR_APPROVAL";
             case COMPLETED -> "COMPLETED";
             case FAILED, TIMED_OUT -> "FAILED";
             case CANCELLED -> "CANCELLED";
