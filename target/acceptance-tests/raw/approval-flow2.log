@@ -1,6 +1,0 @@
-selection TEXT 512 573 repeatGreeting
-hash before 37f2b644175e13b88cfef9ff0f3a214ea79dac6c20d267ca433316f95619b659
-create 202 task-16037e485f5c
-FINAL FAILED elapsed 636.9
-hash after analysis 37f2b644175e13b88cfef9ff0f3a214ea79dac6c20d267ca433316f95619b659 unchanged True
-pending proposals 0
