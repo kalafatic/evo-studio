@@ -216,7 +216,7 @@ public class ModelManagementHttpHandler implements HttpHandler {
             throws IOException {
         byte[] payload = jsonBody.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
-        exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+        CorsSupport.apply(exchange);
         exchange.sendResponseHeaders(status, payload.length);
         try (OutputStream out = exchange.getResponseBody()) {
             out.write(payload);

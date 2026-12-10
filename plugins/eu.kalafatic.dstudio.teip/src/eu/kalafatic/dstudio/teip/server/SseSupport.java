@@ -16,7 +16,7 @@ public final class SseSupport {
     public static void startSse(HttpExchange exchange) throws IOException {
         exchange.getResponseHeaders().set("Content-Type", "text/event-stream; charset=utf-8");
         exchange.getResponseHeaders().set("Cache-Control", "no-cache");
-        exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+        CorsSupport.apply(exchange);
         exchange.sendResponseHeaders(200, 0);
     }
 

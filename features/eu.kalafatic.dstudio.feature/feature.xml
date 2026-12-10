@@ -2,7 +2,7 @@
 <feature
       id="eu.kalafatic.dstudio.feature"
       label="EVO-Studio Feature"
-      version="2.6.11.qualifier"
+      version="2.6.12.qualifier"
       provider-name="Kalafatic">
 
    <description url="http://www.example.com/description">

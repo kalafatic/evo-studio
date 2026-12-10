@@ -2,13 +2,13 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: EVO-Studio UI
 Bundle-SymbolicName: eu.kalafatic.dstudio.ui;singleton:=true
-Bundle-Version: 2.6.11.202612080437
+Bundle-Version: 2.6.12.202612100755
 Bundle-ActivationPolicy: lazy
 Bundle-Activator: eu.kalafatic.dstudio.ui.DStudioUiPlugin
 Automatic-Module-Name: eu.kalafatic.dstudio.ui
-Require-Bundle: eu.kalafatic.dstudio.core;bundle-version="2.6.11",eu.kal
- afatic.dstudio.application;bundle-version="2.6.11",eu.kalafatic.dstudio
- .ui.inference;bundle-version="2.6.11",org.eclipse.core.runtime,org.ecli
+Require-Bundle: eu.kalafatic.dstudio.core;bundle-version="2.6.12",eu.kal
+ afatic.dstudio.application;bundle-version="2.6.12",eu.kalafatic.dstudio
+ .ui.inference;bundle-version="2.6.12",org.eclipse.core.runtime,org.ecli
  pse.ui,org.eclipse.ui.ide,org.eclipse.ui.navigator,org.eclipse.ui.views
  ,org.eclipse.ui.console,org.eclipse.compare,org.eclipse.jface.text,org.
  eclipse.ui.editors,org.eclipse.ui.workbench.texteditor,org.eclipse.sear

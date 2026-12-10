@@ -6,7 +6,7 @@
 
     <groupId>eu.kalafatic.dstudio</groupId>
     <artifactId>eu.kalafatic.dstudio.parent</artifactId>
-    <version>2.6.11-SNAPSHOT</version>
+    <version>2.6.12-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>EVO-Studio - Parent</name>
 

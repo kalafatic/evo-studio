@@ -8,7 +8,7 @@ public record DStudioConfiguration(String appName, String appVersion, Path confi
         long executionTimeoutSeconds, String evoMcpEndpoint, String evoMcpToken) {
 
     public static final String APP_NAME = "EVO-Studio";
-    public static final String APP_VERSION = "2.6.11";
+    public static final String APP_VERSION = "2.6.12";
     /**
      * Family port convention (EVO 28xxx, TRYST 38xxx): EVO-Studio owns the 58xxx block
      * (primary TEIP port 58080, diagnostics 58180); EVO-Code owns the 48xxx block

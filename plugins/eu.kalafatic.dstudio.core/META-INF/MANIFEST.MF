@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: EVO-Studio Core
 Bundle-SymbolicName: eu.kalafatic.dstudio.core
-Bundle-Version: 2.6.11.qualifier
+Bundle-Version: 2.6.12.qualifier
 Bundle-RequiredExecutionEnvironment: JavaSE-25
 Automatic-Module-Name: eu.kalafatic.dstudio.core
 Export-Package: eu.kalafatic.dstudio.core.agent,

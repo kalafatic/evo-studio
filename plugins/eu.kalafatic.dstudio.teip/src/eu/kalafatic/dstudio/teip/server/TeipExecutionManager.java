@@ -75,7 +75,7 @@ public class TeipExecutionManager {
         details.put("activeExecutions", active.size());
         details.put("harnesses", harnessRegistry.listHarnesses().size());
         return new TeipWire.HealthResponse(TeipWire.PROTOCOL, TeipWire.VERSION, "UP",
-                "DSTUDIO", DStudioConfiguration.APP_VERSION, "2.6.11", "dstudio-01",
+                "DSTUDIO", DStudioConfiguration.APP_VERSION, "2.6.12", "dstudio-01",
                 Duration.between(startedAt, Instant.now()).getSeconds(), ready,
                 Instant.now().toString(), details);
     }

@@ -57,7 +57,7 @@ public class WebAssetsHandler implements HttpHandler {
                 ? resource.substring(resource.lastIndexOf('.') + 1).toLowerCase() : "";
         exchange.getResponseHeaders().set("Content-Type",
                 CONTENT_TYPES.getOrDefault(extension, "application/octet-stream"));
-        exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+        CorsSupport.apply(exchange);
         exchange.getResponseHeaders().set("Cache-Control", "no-cache");
         exchange.sendResponseHeaders(200, payload.length);
         try (OutputStream out = exchange.getResponseBody()) {

@@ -265,7 +265,7 @@ public class DStudioServer {
             Map<String, Object> body) throws IOException {
         byte[] payload = mapper.writeValueAsBytes(body);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
-        exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+        CorsSupport.apply(exchange);
         exchange.sendResponseHeaders(status, payload.length);
         try (OutputStream out = exchange.getResponseBody()) {
             out.write(payload);

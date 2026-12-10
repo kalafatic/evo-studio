@@ -2,7 +2,7 @@
 <product name="EVO-Studio" uid="eu.kalafatic.dstudio.product.id"
          id="eu.kalafatic.dstudio.application.product"
          application="eu.kalafatic.dstudio.application.application"
-         version="2.6.11.qualifier" type="features" includeLaunchers="true" autoMountHierarchy="true">
+         version="2.6.12.qualifier" type="features" includeLaunchers="true" autoMountHierarchy="true">
    <configIni use="default"/>
    <launcherArgs>
       <programArgs>-consoleLog -data @user.home/.dstudio/workspace</programArgs>

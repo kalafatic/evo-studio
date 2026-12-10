@@ -2,18 +2,18 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: EVO-Studio Tests
 Bundle-SymbolicName: eu.kalafatic.dstudio.tests
-Bundle-Version: 2.6.11.qualifier
+Bundle-Version: 2.6.12.qualifier
 Bundle-RequiredExecutionEnvironment: JavaSE-25
 Require-Bundle: junit-jupiter-api;bundle-version="[5.0.0,6.0.0)",
  junit-jupiter-engine;bundle-version="[5.0.0,6.0.0)",
  org.eclipse.osgi,
  org.eclipse.equinox.app,
- eu.kalafatic.dstudio.core;bundle-version="2.6.11",
- eu.kalafatic.dstudio.infrastructure;bundle-version="2.6.11",
- eu.kalafatic.dstudio.harness;bundle-version="2.6.11",
- eu.kalafatic.dstudio.teip;bundle-version="2.6.11",
- eu.kalafatic.dstudio.application;bundle-version="2.6.11",
- eu.kalafatic.dstudio.ui;bundle-version="2.6.11"
+ eu.kalafatic.dstudio.core;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.infrastructure;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.harness;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.teip;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.application;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.ui;bundle-version="2.6.12"
 Import-Package: org.eclipse.jgit.api;version="[7.0.0,8.0.0)"
 Export-Package: eu.kalafatic.dstudio.tests
 Automatic-Module-Name: eu.kalafatic.dstudio.tests

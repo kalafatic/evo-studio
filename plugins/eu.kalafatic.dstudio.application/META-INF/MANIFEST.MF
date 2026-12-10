@@ -2,14 +2,14 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: EVO-Studio Application
 Bundle-SymbolicName: eu.kalafatic.dstudio.application;singleton:=true
-Bundle-Version: 2.6.11.qualifier
+Bundle-Version: 2.6.12.qualifier
 Bundle-RequiredExecutionEnvironment: JavaSE-25
 Automatic-Module-Name: eu.kalafatic.dstudio.application
-Require-Bundle: eu.kalafatic.dstudio.core;bundle-version="2.6.11",
- eu.kalafatic.dstudio.infrastructure;bundle-version="2.6.11",
- eu.kalafatic.dstudio.harness;bundle-version="2.6.11",
- eu.kalafatic.dstudio.teip;bundle-version="2.6.11",
- eu.kalafatic.dstudio.eclipse;bundle-version="2.6.11",
+Require-Bundle: eu.kalafatic.dstudio.core;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.infrastructure;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.harness;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.teip;bundle-version="2.6.12",
+ eu.kalafatic.dstudio.eclipse;bundle-version="2.6.12",
  org.eclipse.core.runtime,
  org.eclipse.equinox.app,
  org.eclipse.swt,

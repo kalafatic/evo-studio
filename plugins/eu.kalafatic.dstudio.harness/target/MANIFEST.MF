@@ -2,10 +2,10 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: EVO-Studio Harness Adapters
 Bundle-SymbolicName: eu.kalafatic.dstudio.harness
-Bundle-Version: 2.6.11.202612080437
+Bundle-Version: 2.6.12.202612100755
 Automatic-Module-Name: eu.kalafatic.dstudio.harness
-Require-Bundle: eu.kalafatic.dstudio.core;bundle-version="2.6.11",eu.kal
- afatic.dstudio.infrastructure;bundle-version="2.6.11"
+Require-Bundle: eu.kalafatic.dstudio.core;bundle-version="2.6.12",eu.kal
+ afatic.dstudio.infrastructure;bundle-version="2.6.12"
 Export-Package: eu.kalafatic.dstudio.harness,eu.kalafatic.dstudio.harnes
  s.opencode,eu.kalafatic.dstudio.harness.aider,eu.kalafatic.dstudio.harn
  ess.dcode,eu.kalafatic.dstudio.harness.enr,eu.kalafatic.dstudio.harness
