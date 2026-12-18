@@ -93,6 +93,39 @@ class FrontendDeliveryTest {
                 "index.html must render the frontend build badge");
     }
 
+    @Test
+    void inputOutputPanelsExposeResizeSashAndUnifiedBorders() throws Exception {
+        var bundle = FrameworkUtil.getBundle(WebAssetsHandler.class);
+        assertNotNull(bundle, "teip bundle must be resolvable in the test runtime");
+        String index = new String(bundle.getEntry("web/index.html").openStream()
+                .readAllBytes(), StandardCharsets.UTF_8);
+        assertTrue(index.contains("io-output-panel")
+                        && index.contains("io-panel-head")
+                        && index.contains("conversation-meta"),
+                "studio conversation output panel must be a bordered panel with a header");
+        assertTrue(index.contains("id=\"composer\"")
+                        && index.contains("studio-composer")
+                        && index.contains("composer-tool")
+                        && index.contains("icon-svg"),
+                "studio composer input panel must use the compact bordered control set");
+        String shellInit = new String(bundle.getEntry("web/shared/shell-init.js").openStream()
+                .readAllBytes(), StandardCharsets.UTF_8);
+        assertTrue(shellInit.contains("dstudio.composer.height"),
+                "studio composer height must be persisted through the shared sash");
+        String style = new String(bundle.getEntry("web/style.css").openStream()
+                .readAllBytes(), StandardCharsets.UTF_8);
+        assertTrue(style.contains(".io-output-panel")
+                        && style.contains("#composer:focus-within")
+                        && style.contains(".studio-composer .evo-composer-box"),
+                "studio output/input panel borders and compact layout must be styled");
+        assertTrue(style.contains(".msg-action .icon-svg"),
+                "studio output message controls must use compact icon buttons");
+        String shellJs = new String(bundle.getEntry("web/shared/shell.js").openStream()
+                .readAllBytes(), StandardCharsets.UTF_8);
+        assertTrue(shellJs.contains("aria-orientation"),
+                "studio resize sashes must expose accessible separator semantics");
+    }
+
     /**
      * Proves the PDE-layout guarantee: a directory-installed bundle (how Eclipse
      * installs workspace bundles in Run/Debug) exposes the SAME logical

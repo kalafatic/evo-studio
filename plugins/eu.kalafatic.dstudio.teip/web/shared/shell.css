@@ -62,35 +62,56 @@
 }
 
 /* =====================================================================
- * Splitter handles — injected between adjacent panels by shell.js.
+ * Splitter handles / resize sashes — injected between adjacent panels by shell.js.
  * ===================================================================== */
 .evo-splitter {
   flex: none;
   background: transparent;
   z-index: 20;
   position: relative;
+  touch-action: none;
+  outline: none;
 }
 .evo-splitter::after {
   content: "";
   position: absolute;
   background: var(--evo-border);
-  transition: background 120ms ease;
+  transition: background 120ms ease, opacity 120ms ease;
+  opacity: .85;
 }
-.evo-splitter--horizontal { width: 5px; cursor: col-resize; }
+.evo-splitter::before {
+  content: "";
+  position: absolute;
+  background: var(--evo-border-strong);
+  opacity: .55;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+.evo-splitter--horizontal { width: 6px; cursor: col-resize; }
 .evo-splitter--horizontal::after {
   left: 2px; top: 0; bottom: 0; width: 1px;
 }
-.evo-splitter--vertical { height: 5px; cursor: row-resize; }
+.evo-splitter--horizontal::before {
+  left: 2px; top: 50%; width: 3px; height: 32px;
+  margin-top: -16px; border-radius: 2px;
+}
+.evo-splitter--vertical { height: 6px; cursor: row-resize; }
 .evo-splitter--vertical::after {
   top: 2px; left: 0; right: 0; height: 1px;
 }
+.evo-splitter--vertical::before {
+  top: 2px; left: 50%; width: 42px; height: 3px;
+  margin-left: -21px; border-radius: 2px;
+}
 .evo-splitter:hover::after,
-.evo-splitter--active::after { background: var(--evo-accent); width: 1px; }
-.evo-splitter--vertical:hover::after,
-.evo-splitter--vertical.evo-splitter--active::after { width: auto; height: 1px; }
+.evo-splitter--active::after,
+.evo-splitter:focus-visible::after { background: var(--evo-accent); opacity: 1; }
+.evo-splitter:hover::before,
+.evo-splitter--active::before,
+.evo-splitter:focus-visible::before { background: var(--evo-accent); opacity: .9; }
+.evo-splitter:focus-visible { box-shadow: 0 0 0 2px var(--evo-accent-soft); }
 
 body.evo-dragging { cursor: col-resize; user-select: none; }
-body.evo-dragging-vertical { cursor: row-resize; }
+body.evo-dragging-vertical { cursor: row-resize; user-select: none; }
 
 /* =====================================================================
  * Command palette (Ctrl+K)
@@ -280,33 +301,45 @@ body.evo-dragging-vertical { cursor: row-resize; }
   gap: var(--evo-ctl-gap) var(--evo-gutter);
 }
 
-/* Boxed inference composer — identical in EVO-Studio and EVO-Code. */
+/* Boxed inference composer — shared base, compact professional layout.
+   EVO-Studio adds its panel borders/spacing in style.css. */
 .evo-composer {
   flex: none; width: 100%; min-width: 0;
   border-top: 1px solid var(--evo-border);
   background: var(--evo-panel);
-  padding: 8px var(--evo-gutter) 6px;
+  padding: 6px var(--evo-gutter) 4px;
+  display: flex; flex-direction: column; min-height: 0;
 }
 .evo-composer-box {
   width: 100%; min-width: 0;
   border: 1px solid var(--evo-border-strong);
+  border-radius: var(--evo-radius);
   background: var(--evo-bg);
   padding: 6px 8px 4px;
+  display: flex; flex-direction: column; min-height: 0;
 }
 .evo-composer-box textarea {
   display: block; width: 100%; min-width: 0;
-  border: none; outline: none; background: transparent;
-  resize: vertical; min-height: 40px; max-height: 220px;
-  padding: 0; font-family: var(--evo-sans);
-  font-size: 13px; line-height: 1.5; color: var(--evo-text);
+  border: none; outline: none; box-shadow: none; background: transparent;
+  resize: none; min-height: 32px; max-height: 180px;
+  padding: 2px 0; font-family: var(--evo-sans);
+  font-size: var(--font-size-base, 13px); line-height: 1.45; color: var(--evo-text);
 }
+.evo-composer-box textarea::placeholder { color: var(--evo-text-3); }
 .evo-composer-bar {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 8px;
+  gap: 6px; flex: none;
+  padding-top: 4px; margin-top: 4px;
+  border-top: 1px solid var(--evo-border);
 }
-.evo-composer-actions { display: flex; align-items: center; gap: var(--evo-ctl-gap); }
-.evo-composer-right { display: flex; align-items: center; gap: 8px; }
+.evo-composer-actions { display: flex; align-items: center; gap: var(--evo-ctl-gap); flex-wrap: wrap; }
+.evo-composer-right { display: flex; align-items: center; gap: 6px; }
 .evo-composer-hint {
-  text-align: center; font-size: 10px;
-  color: var(--evo-text-3); margin-top: 4px;
+  text-align: center; font-size: 10px; flex: none;
+  color: var(--evo-text-3); margin-top: 2px;
+}
+.icon-svg {
+  width: 14px; height: 14px; flex: none; display: inline-block;
+  vertical-align: middle; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }

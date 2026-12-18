@@ -38,6 +38,17 @@
             storageKey: "dstudio.bottom.height", defaultSize: 200, min: 80, max: 600
         });
 
+        // Conversation output / composer input sash (resizable, persisted, dbl-click reset).
+        var outputRow = document.getElementById("workspace-row");
+        var composer = document.getElementById("composer");
+        if (outputRow && composer && outputRow.parentNode === composer.parentNode) {
+            EVOShell.split(outputRow, composer, {
+                direction: "vertical", side: "after",
+                storageKey: "dstudio.composer.height",
+                defaultSize: 104, min: 78, max: 340
+            });
+        }
+
         function togglePanel(panel, key) {
             var hidden = panel.style.display === "none";
             panel.style.display = hidden ? "" : "none";

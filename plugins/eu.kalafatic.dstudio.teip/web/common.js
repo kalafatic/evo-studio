@@ -93,7 +93,10 @@ window.Inference = (function () {
       const highlighted = highlightCode(code, label);
       blocks.push("<div class=\"md-code-head\"><span>"
           + esc(label) + "</span><button class=\"md-copy\" type=\"button\" "
-          + "title=\"Copy code block\">copy</button></div>"
+          + "title=\"Copy code block\"><svg class=\"icon-svg\" viewBox=\"0 0 24 24\" "
+          + "aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\">"
+          + "</rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\">"
+          + "</path></svg><span>Copy</span></button></div>"
           + "<pre><code class=\"md-code\">" + highlighted + "</code></pre>");
       return "\u0000B" + (blocks.length - 1) + "\u0000";
     });
@@ -273,9 +276,10 @@ window.Inference = (function () {
       const code = block.nextElementSibling;
       if (!code) { return; }
       copyToClipboard(code.textContent).then(() => {
-        const label = button.textContent;
-        button.textContent = "copied";
-        setTimeout(() => { button.textContent = label; }, 1400);
+        const label = button.querySelector("span") || button;
+        const original = label.textContent;
+        label.textContent = "Copied";
+        setTimeout(() => { label.textContent = original; }, 1400);
       }).catch(() => { /* clipboard unavailable */ });
     });
   }

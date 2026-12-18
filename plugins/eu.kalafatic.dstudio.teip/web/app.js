@@ -892,30 +892,35 @@
     head.appendChild(spacer);
     const actions = document.createElement("span");
     actions.className = "msg-actions";
+    const copyIcon = '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">'
+        + '<rect x="9" y="9" width="11" height="11" rx="2"></rect>'
+        + '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    const retryIcon = '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">'
+        + '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>';
+    const editIcon = '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">'
+        + '<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>';
+    function makeAction(icon, label, title, onclick) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "msg-action";
+      btn.title = title;
+      btn.innerHTML = icon + "<span>" + label + "</span>";
+      btn.onclick = onclick;
+      return btn;
+    }
     if (message.role === "assistant") {
-      const copy = document.createElement("button");
-      copy.className = "msg-action";
-      copy.textContent = "copy";
-      copy.title = "Copy response";
-      copy.onclick = () => {
+      const copy = makeAction(copyIcon, "Copy", "Copy response", () => {
         copyToClipboard(message.content || "").then(() => {
-          copy.textContent = "copied";
-          setTimeout(() => { copy.textContent = "copy"; }, 1400);
+          copy.innerHTML = copyIcon + "<span>Copied</span>";
+          setTimeout(() => { copy.innerHTML = copyIcon + "<span>Copy</span>"; }, 1400);
         }).catch(() => toast("Clipboard unavailable.", true));
-      };
+      });
       actions.appendChild(copy);
-      const resend = document.createElement("button");
-      resend.className = "msg-action";
-      resend.textContent = "retry";
-      resend.title = "Re-send the previous prompt";
-      resend.onclick = () => resendLastPrompt();
+      const resend = makeAction(retryIcon, "Retry", "Re-send the previous prompt",
+          () => resendLastPrompt());
       actions.appendChild(resend);
     } else if (message.role === "user") {
-      const edit = document.createElement("button");
-      edit.className = "msg-action";
-      edit.textContent = "edit";
-      edit.title = "Edit and resend this prompt";
-      edit.onclick = () => {
+      const edit = makeAction(editIcon, "Edit", "Edit and resend this prompt", () => {
         const input = $("promptInput");
         input.value = message.content || "";
         input.focus();
@@ -925,18 +930,14 @@
           const at = conversation.messages.indexOf(message);
           if (at >= 0) { conversation.messages.splice(at); renderChat(); }
         }
-      };
+      });
       actions.appendChild(edit);
-      const copy = document.createElement("button");
-      copy.className = "msg-action";
-      copy.textContent = "copy";
-      copy.title = "Copy prompt";
-      copy.onclick = () => {
+      const copy = makeAction(copyIcon, "Copy", "Copy prompt", () => {
         copyToClipboard(message.content || "").then(() => {
-          copy.textContent = "copied";
-          setTimeout(() => { copy.textContent = "copy"; }, 1400);
+          copy.innerHTML = copyIcon + "<span>Copied</span>";
+          setTimeout(() => { copy.innerHTML = copyIcon + "<span>Copy</span>"; }, 1400);
         }).catch(() => toast("Clipboard unavailable.", true));
-      };
+      });
       actions.appendChild(copy);
     }
     head.appendChild(actions);
@@ -954,6 +955,12 @@
     wireCodeCopy(logBox);
     const conversation = current();
     const messages = conversation ? conversation.messages : [];
+    const meta = $("conversation-meta");
+    if (meta) {
+      meta.textContent = messages.length
+          ? messages.length + (messages.length === 1 ? " message" : " messages")
+          : "Ready";
+    }
     if (!messages.length) {
       const placeholder = document.createElement("div");
       placeholder.className = "placeholder";
