@@ -558,6 +558,178 @@ window.Inference = (function () {
     });
   }
 
+  // ---- unified CLEAN flow (shared by index.html and settings.html) ----
+
+  function cleanScope(value) {
+    const scope = String(value || "GLOBAL").trim().toUpperCase();
+    return scope || "GLOBAL";
+  }
+
+  function renderCleanPreview(modal, preview) {
+    const scope = preview.scope || "GLOBAL";
+    const categories = Array.isArray(preview.categories) ? preview.categories : [];
+    let html = "<div class=\"modal-title\">CLEAN " + esc(scope) + "</div>"
+        + "<div class=\"modal-text\">Preview plan <code>" + esc(preview.operationId || "")
+        + "</code> · plan " + esc(preview.planHash || "")
+        + " · retention " + esc(preview.settingsRetention || 10) + "</div>"
+        + "<table style=\"width:100%;border-collapse:collapse;font-size:12px\">"
+        + "<thead><tr>"
+        + ["Category", "Found", "Retained", "To delete", "Blocked", "Excluded"]
+            .map((h) => "<th style=\"text-align:left;padding:4px;border-bottom:1px solid var(--border-strong)\">"
+                + esc(h) + "</th>").join("")
+        + "</tr></thead><tbody>";
+    for (const c of categories) {
+      html += "<tr>"
+          + "<td style=\"padding:4px\">" + esc(c.category || "") + "</td>"
+          + "<td style=\"padding:4px\">" + esc(c.found || 0) + "</td>"
+          + "<td style=\"padding:4px\">" + esc(c.retained || 0) + "</td>"
+          + "<td style=\"padding:4px\">" + esc(c.toDelete || 0) + "</td>"
+          + "<td style=\"padding:4px\">" + esc(c.blocked || 0) + "</td>"
+          + "<td style=\"padding:4px\">" + esc(c.excluded || 0) + "</td>"
+          + "</tr>";
+    }
+    html += "</tbody></table>"
+        + "<div class=\"modal-text\" style=\"margin-top:10px\">Exact entries (IDs, locations, sizes, reasons):</div>"
+        + "<div id=\"clean-details\" style=\"max-height:320px;overflow:auto;border:1px solid var(--border-strong);"
+        + "border-radius:5px;padding:8px;font-family:monospace;font-size:11px;white-space:pre-wrap;background:var(--bg)\">";
+    let detail = "";
+    for (const c of categories) {
+      detail += "== " + (c.category || "") + " (found " + (c.found || 0)
+          + ", retained " + (c.retained || 0) + ", delete " + (c.toDelete || 0)
+          + ", blocked " + (c.blocked || 0) + ", excluded " + (c.excluded || 0) + ") ==\n";
+      const items = Array.isArray(c.items) ? c.items : [];
+      for (const item of items) {
+        detail += "  [" + (item.action || "") + "] " + (item.category || "")
+            + "/" + (item.subCategory || "") + " id=" + (item.id || "")
+            + " size=" + (item.sizeBytes || 0) + " (" + formatBytes(item.sizeBytes) + ")"
+            + " updated=" + (item.updatedAtMillis || 0) + "\n"
+            + "    location=" + (item.location || "") + "\n"
+            + "    reason=" + (item.reason || "") + "\n";
+      }
+    }
+    let blockedTotal = 0;
+    for (const c of categories) {
+      blockedTotal += Number(c.blocked || 0);
+    }
+    if (blockedTotal > 0) {
+      html += "<div class=\"modal-text\" style=\"color:var(--err);font-weight:600;margin-top:8px\">"
+          + esc(blockedTotal) + " blocked item(s) are active/executing and retained by default. "
+          + "You may explicitly choose FORCE DELETE to remove blocked application metadata "
+          + "(user working trees and Git data are never deleted).</div>";
+    }
+    html += esc(detail || "No entries in scope.") + "</div>"
+        + "<div class=\"modal-actions\" style=\"margin-top:12px\">"
+        + "<button id=\"clean-cancel\" type=\"button\">Cancel</button>";
+    if (blockedTotal > 0) {
+      html += "<button id=\"clean-force\" class=\"danger\" type=\"button\" "
+          + "style=\"background:#b91c1c;border-color:#991b1b\">FORCE DELETE blocked ("
+          + esc(blockedTotal) + ")</button>";
+    }
+    html += "<button id=\"clean-confirm\" class=\"danger\" type=\"button\">Confirm CLEAN</button>"
+        + "</div>";
+    modal.innerHTML = html;
+    return { cancel: modal.querySelector("#clean-cancel"),
+      confirm: modal.querySelector("#clean-confirm"),
+      force: modal.querySelector("#clean-force") };
+  }
+
+  function renderCleanResult(modal, result) {
+    const items = Array.isArray(result.items) ? result.items : [];
+    const failed = items.filter((i) => i.result === "FAILED");
+    let html = "<div class=\"modal-title\">CLEAN " + esc(result.status || "") + "</div>"
+        + "<div class=\"modal-text\">Operation <code>" + esc(result.operationId || "")
+        + "</code> · executed " + esc(result.executedAt || "") + "</div>"
+        + "<div class=\"modal-text\">Manifest: <code>" + esc(result.manifestPath || "")
+        + "</code></div>"
+        + "<div id=\"clean-report\" style=\"max-height:340px;overflow:auto;border:1px solid var(--border-strong);"
+        + "border-radius:5px;padding:8px;font-family:monospace;font-size:11px;white-space:pre-wrap;background:var(--bg)\">";
+    let detail = "";
+    for (const item of items) {
+      detail += "[" + (item.result || "") + "] " + (item.action || "") + " "
+          + (item.category || "") + "/" + (item.subCategory || "") + " id=" + (item.id || "")
+          + " location=" + (item.location || "")
+          + (item.failureReason ? " failure=" + item.failureReason : "") + "\n";
+    }
+    html += esc(detail || "No entries processed.") + "</div>"
+        + "<div class=\"modal-text\" style=\"margin-top:8px\">Failed: " + failed.length
+        + " · Total: " + items.length + "</div>"
+        + "<div class=\"modal-actions\" style=\"margin-top:12px\">"
+        + "<button id=\"clean-close\" class=\"primary\" type=\"button\">Close</button>"
+        + "</div>";
+    modal.innerHTML = html;
+    const close = modal.querySelector("#clean-close");
+    if (close) { close.onclick = () => { overlay.remove(); }; }
+  }
+
+  let overlay = null;
+
+  async function openClean(scopeValue) {
+    const scope = cleanScope(scopeValue);
+    if (overlay) { overlay.remove(); overlay = null; }
+    overlay = document.createElement("div");
+    overlay.className = "modal-overlay";
+    const modal = document.createElement("div");
+    modal.className = "modal";
+    modal.style.width = "900px";
+    modal.style.maxWidth = "92vw";
+    modal.innerHTML = "<div class=\"modal-title\">CLEAN " + esc(scope) + "</div>"
+        + "<div class=\"modal-text\">Loading preview…</div>";
+    overlay.appendChild(modal);
+    overlay.onclick = (event) => { if (event.target === overlay) { overlay.remove(); overlay = null; } };
+    document.body.appendChild(overlay);
+    let preview;
+    try {
+      preview = await json("/api/clean/preview?scope=" + encodeURIComponent(scope));
+    } catch (e) {
+      modal.innerHTML = "<div class=\"modal-title\">CLEAN " + esc(scope) + "</div>"
+          + "<div class=\"modal-text\">Preview failed: " + esc(e.message) + "</div>"
+          + "<div class=\"modal-actions\"><button id=\"clean-close\" type=\"button\">Close</button></div>";
+      const close = modal.querySelector("#clean-close");
+      if (close) { close.onclick = () => { overlay.remove(); overlay = null; }; }
+      toast("CLEAN preview failed: " + e.message, true);
+      return;
+    }
+    const controls = renderCleanPreview(modal, preview);
+    controls.cancel.onclick = () => { overlay.remove(); overlay = null; };
+    const runExecute = async (force) => {
+      controls.confirm.disabled = true;
+      controls.cancel.disabled = true;
+      if (controls.force) { controls.force.disabled = true; }
+      const activeButton = force && controls.force ? controls.force : controls.confirm;
+      activeButton.textContent = force ? "FORCE DELETING…" : "Executing…";
+      try {
+        const result = await json("/api/clean/execute", {
+          method: "POST",
+          body: { operationId: preview.operationId, scope: scope, confirm: true, force: !!force }
+        });
+        renderCleanResult(modal, result);
+        toast((force ? "FORCE " : "") + "CLEAN " + (result.status || "") + " · "
+            + (result.manifestPath || ""), result.status === "FAILED");
+      } catch (e) {
+        controls.confirm.disabled = false;
+        controls.cancel.disabled = false;
+        if (controls.force) { controls.force.disabled = false; }
+        activeButton.textContent = force ? "FORCE DELETE blocked" : "Confirm CLEAN";
+        toast("CLEAN failed: " + e.message, true);
+        const message = document.createElement("div");
+        message.className = "modal-text";
+        message.style.color = "var(--err)";
+        message.textContent = "Execute failed: " + e.message;
+        modal.querySelector(".modal-actions").before(message);
+      }
+    };
+    controls.confirm.onclick = () => runExecute(false);
+    if (controls.force) {
+      controls.force.onclick = () => {
+        if (!window.confirm("FORCE DELETE blocked application metadata?\n\n"
+            + "User source repositories and Git working trees are never deleted.")) {
+          return;
+        }
+        runExecute(true);
+      };
+    }
+  }
+
   // ---- desktop bridge (DStudio settings tab) ----
   let bridgeSeq = 0;
   const bridgePending = {};
@@ -605,6 +777,6 @@ window.Inference = (function () {
     json, sse, arrayOf, statusText, token, setToken, askToken, askText, headers,
     bridgeAvailable, bridgeCall,
     THEME_KEY, FRONTEND_BUILD, esc, formatBytes, fillSelect, toast, applyTheme,
-    renderMarkdown, highlightCode, copyToClipboard, wireCodeCopy
+    renderMarkdown, highlightCode, copyToClipboard, wireCodeCopy, openClean
   };
 })();

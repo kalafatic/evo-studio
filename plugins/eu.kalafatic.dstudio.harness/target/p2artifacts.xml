@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <?artifactRepository version='1.1.0'?>
 <artifacts size='1'>
-  <artifact classifier='osgi.bundle' id='eu.kalafatic.dstudio.harness' version='2.6.12.202612161557'>
+  <artifact classifier='osgi.bundle' id='eu.kalafatic.dstudio.harness' version='2.6.12.202612241619'>
     <properties size='8'>
       <property name='artifact.size' value='68003'/>
       <property name='download.size' value='68003'/>
-      <property name='download.checksum.sha-512' value='54d03efab514fcc69ef4a8c91efed9a87cdddda3386d4e2f6281813bbf8cb0a3d6cb2cad2803d6b1748050cc31f42a060c0f1aacda5e9329cc8e996b7551aad3'/>
-      <property name='download.checksum.sha-256' value='4045a6fab8a21bef069b5efc8fd93de546be1a439116d7db5320948eb4f174e9'/>
+      <property name='download.checksum.sha-512' value='69d3f9b2e6dd03344808be4da663835814f76a1669f20611ac22f05b92c98227ca4ad4d4a0c8c6653e05b0fe4958be952cf775a3e0b0f43d8561e49a3893fb9e'/>
+      <property name='download.checksum.sha-256' value='900b2730f8dad6fdd0e49a994e1caea69d3dc83a5730cb58c3981e52f4ca2269'/>
       <property name='maven-groupId' value='eu.kalafatic.dstudio'/>
       <property name='maven-artifactId' value='eu.kalafatic.dstudio.harness'/>
       <property name='maven-version' value='2.6.12-SNAPSHOT'/>

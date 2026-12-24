@@ -24,4 +24,7 @@ public interface HarnessStore {
     void saveConfiguration(String harnessId, Map<String, String> configuration);
 
     Map<String, String> findConfiguration(String harnessId);
+
+    /** Deletes the persisted configuration row for a harness (idempotent). */
+    void deleteConfiguration(String harnessId);
 }

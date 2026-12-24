@@ -27,6 +27,11 @@ public interface InferenceService {
     /** Deletes a session and its message history. Idempotent for unknown ids. */
     void deleteSession(String sessionId);
 
+    /** True while a send/stream is actively running for the session. */
+    default boolean isActive(String sessionId) {
+        return false;
+    }
+
     List<InferenceSession> listSessions();
 
     Optional<InferenceSession> getSession(String sessionId);

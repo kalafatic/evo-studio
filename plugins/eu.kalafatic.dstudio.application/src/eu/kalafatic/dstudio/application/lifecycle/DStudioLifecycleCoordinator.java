@@ -87,6 +87,7 @@ public class DStudioLifecycleCoordinator {
             contextualActionRegistry;
     private volatile eu.kalafatic.dstudio.core.inference.InferenceEngineFactory
             inferenceEngineFactory;
+    private volatile eu.kalafatic.dstudio.core.clean.CleanupService cleanupService;
     private volatile DStudioConfiguration configuration;
     private volatile DStudioServer server;
 
@@ -259,6 +260,9 @@ public class DStudioLifecycleCoordinator {
                 reviewStore, diffService, eventBus, agentProfileRegistry,
                 inferenceEngineRegistry, executionConfigurationService);
         executionService.reconcileAfterRestart();
+        cleanupService = new eu.kalafatic.dstudio.infrastructure.clean.DStudioCleanupService(
+                paths, databaseManager, executionService, inferenceService, harnessRegistry,
+                inferenceEngineRegistry);
 
         // Unified contextual action framework (Darwin Family Contextual Action Contract
         // v1.0): one registry, domain providers for availability, surface-independent
@@ -396,6 +400,7 @@ public class DStudioLifecycleCoordinator {
                         : new DStudioInferenceEngineFactory(),
                 contextualActionRegistry, agentProfileRegistry, configurationService);
         newServer.setEclipseService(eclipseToolService);
+        newServer.setCleanupService(cleanupService);
         newServer.start();
         server = newServer;
         System.out.println("[EVO-Studio] Server listening on " + configuration.teipBindAddress()
@@ -522,6 +527,10 @@ public class DStudioLifecycleCoordinator {
 
     public SqliteDatabaseManager getDatabaseManager() {
         return databaseManager;
+    }
+
+    public eu.kalafatic.dstudio.core.clean.CleanupService getCleanupService() {
+        return cleanupService;
     }
 
     public DStudioServer getServer() {

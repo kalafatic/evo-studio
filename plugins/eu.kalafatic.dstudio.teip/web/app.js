@@ -620,6 +620,13 @@
     refresh.textContent = "Refresh";
     refresh.onclick = () => bootData(false);
     head.appendChild(label);
+    if (state.view === "models") {
+      const cleanModels = document.createElement("button");
+      cleanModels.className = "btn btn-small";
+      cleanModels.textContent = "CLEAN EVO Models";
+      cleanModels.onclick = () => window.Inference.openClean("EVO_MODELS");
+      head.appendChild(cleanModels);
+    }
     head.appendChild(refresh);
     content.appendChild(head);
     const list = document.createElement("div");
@@ -694,6 +701,7 @@
     const actions = [
       { label: "Open", run: () => selectConversation(conversation.id) },
       { label: "Rename", run: () => renameConversation(conversation) },
+      { label: "CLEAN Sessions", run: () => window.Inference.openClean("SESSIONS_CHATS") },
       { label: "Delete", run: () => deleteConversation(conversation.id) }
     ];
     for (const action of actions) {
@@ -1345,6 +1353,11 @@
 
     document.querySelectorAll("#left-nav .nav-btn").forEach((button) => {
       button.onclick = () => {
+        if (button.dataset.view === "clean") {
+          closeMenu();
+          window.Inference.openClean("GLOBAL");
+          return;
+        }
         if (state.view === "tasks" && button.dataset.view !== "tasks") {
           window.DStudioTasks.deactivate();
         }
@@ -1484,6 +1497,7 @@
         if (action === "new-session") { startNewConversation(); }
         else if (action === "export-console") { exportConsole(); }
         else if (action === "clear-console") { $("panel-console").innerHTML = ""; }
+        else if (action === "clean") { window.Inference.openClean("GLOBAL"); }
       };
     });
 

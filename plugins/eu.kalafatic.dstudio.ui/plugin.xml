@@ -124,6 +124,9 @@
       <command
             id="eu.kalafatic.dstudio.command.toggleTheme"
             name="Toggle Theme"/>
+      <command
+            id="eu.kalafatic.dstudio.command.clean"
+            name="CLEAN"/>
    </extension>
    <extension
          point="org.eclipse.ui.handlers">
@@ -172,6 +175,9 @@
       <handler
             class="eu.kalafatic.dstudio.ui.handlers.ToggleThemeHandler"
             commandId="eu.kalafatic.dstudio.command.toggleTheme"/>
+      <handler
+            class="eu.kalafatic.dstudio.ui.handlers.CleanHandler"
+            commandId="eu.kalafatic.dstudio.command.clean"/>
    </extension>
    <extension
          point="org.eclipse.ui.bindings">
@@ -250,6 +256,66 @@
        </menuContribution>
        <menuContribution
              allPopups="false"
+             locationURI="popup:eu.kalafatic.dstudio.ui.view.projectExplorer">
+          <command
+                commandId="eu.kalafatic.dstudio.command.clean"
+                label="CLEAN Projects"
+                style="push">
+             <parameter name="scope" value="PROJECTS"/>
+          </command>
+       </menuContribution>
+       <menuContribution
+             allPopups="false"
+             locationURI="popup:eu.kalafatic.dstudio.ui.view.inferenceWorkspace">
+          <command
+                commandId="eu.kalafatic.dstudio.command.clean"
+                label="CLEAN Sessions"
+                style="push">
+             <parameter name="scope" value="SESSIONS_CHATS"/>
+          </command>
+       </menuContribution>
+       <menuContribution
+             allPopups="false"
+             locationURI="popup:eu.kalafatic.dstudio.ui.view.modelmanager">
+          <command
+                commandId="eu.kalafatic.dstudio.command.clean"
+                label="CLEAN EVO Models"
+                style="push">
+             <parameter name="scope" value="EVO_MODELS"/>
+          </command>
+       </menuContribution>
+       <menuContribution
+             allPopups="false"
+             locationURI="popup:eu.kalafatic.dstudio.ui.view.inference">
+          <command
+                commandId="eu.kalafatic.dstudio.command.clean"
+                label="CLEAN EVO Models"
+                style="push">
+             <parameter name="scope" value="EVO_MODELS"/>
+          </command>
+       </menuContribution>
+       <menuContribution
+             allPopups="false"
+             locationURI="popup:eu.kalafatic.dstudio.ui.view.harness">
+          <command
+                commandId="eu.kalafatic.dstudio.command.clean"
+                label="CLEAN Settings"
+                style="push">
+             <parameter name="scope" value="SETTINGS"/>
+          </command>
+       </menuContribution>
+       <menuContribution
+             allPopups="false"
+             locationURI="popup:eu.kalafatic.dstudio.ui.view.agents">
+          <command
+                commandId="eu.kalafatic.dstudio.command.clean"
+                label="CLEAN Settings"
+                style="push">
+             <parameter name="scope" value="SETTINGS"/>
+          </command>
+       </menuContribution>
+       <menuContribution
+             allPopups="false"
              locationURI="menu:org.eclipse.ui.main.menu?after=dstudioProjectMenu">
           <menu
                 id="dstudioRunMenu"
@@ -262,6 +328,20 @@
                    commandId="eu.kalafatic.dstudio.command.cancelExecution"
                    label="Cancel Execution"
                    style="push"/>
+          </menu>
+       </menuContribution>
+       <menuContribution
+             allPopups="false"
+             locationURI="menu:org.eclipse.ui.main.menu?after=dstudioRunMenu">
+          <menu
+                id="dstudioCleanMenu"
+                label="CLEAN">
+             <command
+                   commandId="eu.kalafatic.dstudio.command.clean"
+                   label="CLEAN"
+                   style="push">
+                <parameter name="scope" value="GLOBAL"/>
+             </command>
           </menu>
        </menuContribution>
        <menuContribution

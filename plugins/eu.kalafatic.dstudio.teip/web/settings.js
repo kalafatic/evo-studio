@@ -357,6 +357,8 @@
     $("applyDefaultsBtn").onclick = apply;
     $("openProjectBtn").onclick = doOpenProject;
     $("refreshProjectsBtn").onclick = loadProjects;
+    $("cleanProjectsBtn").onclick = () => window.Inference.openClean("PROJECTS");
+    $("cleanGlobalBtn").onclick = () => window.Inference.openClean("GLOBAL");
   }
 
   async function scan(verbose) {

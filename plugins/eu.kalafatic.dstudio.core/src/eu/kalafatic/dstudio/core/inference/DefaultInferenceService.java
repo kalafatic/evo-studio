@@ -73,6 +73,11 @@ public class DefaultInferenceService implements InferenceService {
     }
 
     @Override
+    public boolean isActive(String sessionId) {
+        return sessionId != null && cancelFlags.containsKey(sessionId);
+    }
+
+    @Override
     public List<InferenceSession> listSessions() {
         return store.listSessions();
     }
@@ -169,56 +174,61 @@ public class DefaultInferenceService implements InferenceService {
         StringBuilder streamed = new StringBuilder();
         boolean[] done = {false};
         try {
-            adapter.streamChat(new InferenceEngineAdapter.InferenceChatRequest(
-                    session.model(), messages, 0.7, DEFAULT_MAX_TOKENS), chunk -> {
-                if (!chunk.text().isEmpty()) {
-                    streamed.append(chunk.text());
-                    eventBus.publish(InferenceStreamEvent.chunk(sessionId,
-                            session.engineId(), session.model(), chunk.text()));
-                    chunkConsumer.accept(chunk);
+            try {
+                adapter.streamChat(new InferenceEngineAdapter.InferenceChatRequest(
+                        session.model(), messages, 0.7, DEFAULT_MAX_TOKENS), chunk -> {
+                    if (!chunk.text().isEmpty()) {
+                        streamed.append(chunk.text());
+                        eventBus.publish(InferenceStreamEvent.chunk(sessionId,
+                                session.engineId(), session.model(), chunk.text()));
+                        chunkConsumer.accept(chunk);
+                    }
+                    if (chunk.done()) {
+                        done[0] = true;
+                        chunkConsumer.accept(chunk);
+                    }
+                }, cancelled::get);
+            } catch (InferenceException e) {
+                throw e;
+            } catch (Exception e) {
+                if (!cancelled.get()) {
+                    markFailed(session, e.getMessage());
+                    throw new InferenceException(InferenceException.Code.INFERENCE_FAILED,
+                            "Inference engine " + session.engineId() + " failed: "
+                                    + e.getMessage(), e);
                 }
-                if (chunk.done()) {
-                    done[0] = true;
-                    chunkConsumer.accept(chunk);
-                }
-            }, cancelled::get);
-        } catch (InferenceException e) {
-            throw e;
-        } catch (Exception e) {
-            if (!cancelled.get()) {
-                markFailed(session, e.getMessage());
-                throw new InferenceException(InferenceException.Code.INFERENCE_FAILED,
-                        "Inference engine " + session.engineId() + " failed: "
-                                + e.getMessage(), e);
+                // cancelled mid-stream: adapters abort the request with an exception
             }
-            // cancelled mid-stream: adapters abort the request with an exception
+            long durationMs = System.currentTimeMillis() - start;
+
+            if (cancelled.get()) {
+                if (streamed.length() > 0) {
+                    store.addMessage(InferenceSessionMessage.of(sessionId, "assistant",
+                            streamed.toString()));
+                }
+                markCancelled(session);
+                return new SendResult(streamed.toString(), "cancelled", session.model(),
+                        session.engineId(), durationMs);
+            }
+            if (!done[0]) {
+                markFailed(session, "Engine stream ended without completion marker");
+                throw new InferenceException(InferenceException.Code.INFERENCE_FAILED,
+                        "Inference engine " + session.engineId()
+                                + " stream ended without completion marker");
+            }
+            store.addMessage(InferenceSessionMessage.of(sessionId, "assistant",
+                    streamed.toString()));
+            store.saveSession(withUpdatedAt(session));
+            eventBus.publish(InferenceStreamEvent.done(sessionId, session.engineId(),
+                    session.model(), durationMs));
+            return new SendResult(streamed.toString(), "stop", session.model(),
+                    session.engineId(), durationMs);
         } finally {
+            // Keep the session marked active until its durable FINAL status write has
+            // completed, so CLEAN force-cancel waits for finalization and never races a
+            // late saveSession() that would resurrect deleted metadata.
             cancelFlags.remove(sessionId, cancelled);
         }
-        long durationMs = System.currentTimeMillis() - start;
-
-        if (cancelled.get()) {
-            if (streamed.length() > 0) {
-                store.addMessage(InferenceSessionMessage.of(sessionId, "assistant",
-                        streamed.toString()));
-            }
-            markCancelled(session);
-            return new SendResult(streamed.toString(), "cancelled", session.model(),
-                    session.engineId(), durationMs);
-        }
-        if (!done[0]) {
-            markFailed(session, "Engine stream ended without completion marker");
-            throw new InferenceException(InferenceException.Code.INFERENCE_FAILED,
-                    "Inference engine " + session.engineId()
-                            + " stream ended without completion marker");
-        }
-        store.addMessage(InferenceSessionMessage.of(sessionId, "assistant",
-                streamed.toString()));
-        store.saveSession(withUpdatedAt(session));
-        eventBus.publish(InferenceStreamEvent.done(sessionId, session.engineId(),
-                session.model(), durationMs));
-        return new SendResult(streamed.toString(), "stop", session.model(),
-                session.engineId(), durationMs);
     }
 
     private void markCancelled(InferenceSession session) {

@@ -153,6 +153,18 @@ public class SqliteHarnessStore implements HarnessStore {
     }
 
     @Override
+    public void deleteConfiguration(String harnessId) {
+        try (PreparedStatement ps = connection.prepareStatement(
+                "DELETE FROM harness_config WHERE harness_id = ?")) {
+            ps.setString(1, harnessId);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to delete harness configuration: "
+                    + e.getMessage(), e);
+        }
+    }
+
+    @Override
     public Map<String, String> findConfiguration(String harnessId) {
         try (PreparedStatement ps = connection.prepareStatement(
                 "SELECT config_json FROM harness_config WHERE harness_id = ?")) {

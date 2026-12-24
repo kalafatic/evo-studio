@@ -66,6 +66,7 @@ public class DefaultInferenceEngineRegistry implements InferenceEngineRegistry {
             store.clearSelectedEngineId();
         }
         store.deleteDescriptor(engineId);
+        store.deleteConfiguration(engineId);
     }
 
     @Override

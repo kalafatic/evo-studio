@@ -60,6 +60,7 @@ public class DefaultHarnessRegistry implements HarnessRegistry {
             store.deleteDescriptor(harnessId);
         }
         configurations.remove(harnessId);
+        store.deleteConfiguration(harnessId);
         if (harnessId.equals(selectedHarnessId)) {
             selectedHarnessId = "";
             store.clearSelectedHarnessId();

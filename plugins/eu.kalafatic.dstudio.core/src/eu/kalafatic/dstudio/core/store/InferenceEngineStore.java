@@ -28,4 +28,7 @@ public interface InferenceEngineStore {
     void saveConfiguration(String engineId, Map<String, String> configuration);
 
     Map<String, String> findConfiguration(String engineId);
+
+    /** Deletes the persisted configuration row for an engine (idempotent). */
+    void deleteConfiguration(String engineId);
 }

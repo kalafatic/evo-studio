@@ -97,4 +97,9 @@ public class DStudioUiPlugin extends AbstractUIPlugin {
         DStudioLifecycleCoordinator coordinator = coordinator();
         return coordinator == null ? null : coordinator.getEventBus();
     }
+
+    public eu.kalafatic.dstudio.core.clean.CleanupService getCleanupService() {
+        DStudioLifecycleCoordinator coordinator = coordinator();
+        return coordinator == null ? null : coordinator.getCleanupService();
+    }
 }

@@ -155,6 +155,18 @@ public class SqliteInferenceEngineStore implements InferenceEngineStore {
     }
 
     @Override
+    public void deleteConfiguration(String engineId) {
+        try (PreparedStatement ps = connection.prepareStatement(
+                "DELETE FROM inference_engine_config WHERE engine_id = ?")) {
+            ps.setString(1, engineId);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to delete inference engine configuration: "
+                    + e.getMessage(), e);
+        }
+    }
+
+    @Override
     public Map<String, String> findConfiguration(String engineId) {
         try (PreparedStatement ps = connection.prepareStatement(
                 "SELECT config_json FROM inference_engine_config WHERE engine_id = ?")) {

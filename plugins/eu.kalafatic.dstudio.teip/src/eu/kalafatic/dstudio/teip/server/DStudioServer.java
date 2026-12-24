@@ -53,6 +53,7 @@ public class DStudioServer {
             agentProfileRegistry;
     private final eu.kalafatic.dstudio.core.service.ConfigurationService
             configurationService;
+    private volatile eu.kalafatic.dstudio.core.clean.CleanupService cleanupService;
     private final ObjectMapper mapper = new ObjectMapper();
     private volatile eu.kalafatic.dstudio.eclipse.EclipseToolService eclipseService;
     private volatile HttpServer server;
@@ -108,6 +109,11 @@ public class DStudioServer {
     /** Optional Eclipse integration surface (workspace/Workbench context + tools). */
     public void setEclipseService(eu.kalafatic.dstudio.eclipse.EclipseToolService service) {
         this.eclipseService = service;
+    }
+
+    /** Unified CLEAN service mounted at /api/clean when present. */
+    public void setCleanupService(eu.kalafatic.dstudio.core.clean.CleanupService cleanupService) {
+        this.cleanupService = cleanupService;
     }
 
     public synchronized void start() {
@@ -206,6 +212,10 @@ public class DStudioServer {
             if (eclipseService != null) {
                 server.createContext(EclipseHttpHandler.PATH,
                         new EclipseHttpHandler(eclipseService, devModeConfigured));
+            }
+            if (cleanupService != null) {
+                server.createContext(CleanHttpHandler.PATH,
+                        new CleanHttpHandler(cleanupService, devModeConfigured));
             }
             server.createContext("/", new WebAssetsHandler());
             server.setExecutor(java.util.concurrent.Executors.newCachedThreadPool(r -> {
